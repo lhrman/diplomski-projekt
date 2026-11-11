@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node
+node_modules/
+dist/
+
+# Baze i podaci (generiraju se / ne idu u repozitorij)
+*.db
+influxdb/
+
+# Editor / sustav
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store

@@ -1,0 +1,101 @@
+Što su: pojačanja koja regulator koristi kad je uključen auto mod. Netko ih je postavio i spremio u konfiguraciju, a ROV ih učitava i s njima upravlja.
+
+<States>
+   <StateParam>
+      <StateName>heading</StateName>
+      <PropTerm>50.261450332760688</PropTerm>
+      <IntegralTerm>0.71203721304744316</IntegralTerm>
+      <DerivativeTerm>40.410598808622687</DerivativeTerm>
+      <SaturationValue>0</SaturationValue>
+      <DesiredFrequencyWn>0.85</DesiredFrequencyWn>
+      <InitCovariance>0.1</InitCovariance>
+      <LimitCovariance>0</LimitCovariance>
+      <SensorVariance>0.01</SensorVariance>
+      <ModelVariance>0.1</ModelVariance>
+      <SpLimit>0</SpLimit>
+      <Used>true</Used>
+      <Filtered>false</Filtered>
+      <RegulatorType>0</RegulatorType>
+      <InternalSatMinLimit>-INF</InternalSatMinLimit>
+      <InternalSatMaxLimit>INF</InternalSatMaxLimit>
+      <OutputRateLimiter>0</OutputRateLimiter>
+      <Deadband>0</Deadband>
+      <UnSafeStateValue>170</UnSafeStateValue>
+      <GainReductionFactor>20</GainReductionFactor>
+    </StateParam>
+    <StateParam>
+      <StateName>depth</StateName>
+      <PropTerm>27.005488716646841</PropTerm>
+      <IntegralTerm>0.13502744358323418</IntegralTerm>
+      <DerivativeTerm>16.03916994331469</DerivativeTerm>
+      <SaturationValue>0</SaturationValue>
+      <DesiredFrequencyWn>0.3</DesiredFrequencyWn>
+      <InitCovariance>0.1</InitCovariance>
+      <LimitCovariance>10</LimitCovariance>
+      <SensorVariance>0.01</SensorVariance>
+      <ModelVariance>0.1</ModelVariance>
+      <SpLimit>0</SpLimit>
+      <Used>true</Used>
+      <Filtered>true</Filtered>
+      <RegulatorType>0</RegulatorType>
+      <InternalSatMinLimit>-INF</InternalSatMinLimit>
+      <InternalSatMaxLimit>INF</InternalSatMaxLimit>
+      <OutputRateLimiter>80</OutputRateLimiter>
+      <Deadband>0</Deadband>
+      <UnSafeStateValue>0</UnSafeStateValue>
+      <GainReductionFactor>20</GainReductionFactor>
+    </StateParam>
+    <StateParam>
+      <StateName>altitude</StateName>
+      <PropTerm>27.005488716646841</PropTerm>
+      <IntegralTerm>0.13502744358323418</IntegralTerm>
+      <DerivativeTerm>16.03916994331469</DerivativeTerm>
+      <SaturationValue>0</SaturationValue>
+      <DesiredFrequencyWn>0.3</DesiredFrequencyWn>
+      <InitCovariance>0.1</InitCovariance>
+      <LimitCovariance>10</LimitCovariance>
+      <SensorVariance>0.01</SensorVariance>
+      <ModelVariance>0.1</ModelVariance>
+      <SpLimit>0</SpLimit>
+      <Used>true</Used>
+      <Filtered>true</Filtered>
+      <RegulatorType>0</RegulatorType>
+      <InternalSatMinLimit>-80</InternalSatMinLimit>
+      <InternalSatMaxLimit>80</InternalSatMaxLimit>
+      <OutputRateLimiter>80</OutputRateLimiter>
+      <Deadband>0</Deadband>
+      <UnSafeStateValue>0</UnSafeStateValue>
+      <GainReductionFactor>20</GainReductionFactor>
+    </StateParam>
+  </States>
+  
+  
+  
+Što je measurement Management?
+
+Management nije mjerenje senzora, nego dnevnik promjena konfiguracije. Svaki put kad netko u softveru loggera promijeni i spremi postavke nekog signala ili uređaja (iste one koje vidiš u Data.db), logger u Influx zapiše što je spremljeno i kada.
+
+Svaki zapis ima:
+
+Dio	Značenje	Primjer
+_time	Kad je promjena spremljena	2026-07-07 19:11
+Type (tag)	Što je mijenjano: signal ili uređaj	Measure / Device
+RefMesurement (tag)	Ime tog signala ili uređaja	Pilot, Zoom In, nmea
+UserField1	Adresa ili konfiguracija	za uređaj cijeli XML (kod Pilota s PID-om), za signal Modbus adresa
+UserField2	Brzina čitanja	Rate :100ms
+UserField3	Alarmne postavke (za signal) ili status (za uređaj)	Alarm Enable :0 AlarmHigh :… / 1
+
+
+
+Dnevnik promjena puni softver ROV sustava, onaj čija je konfiguracija Data.db:
+
+Netko u tom softveru promijeni postavke signala ili uređaja (npr. PID Pilota).
+Softver spremi novu konfiguraciju u Data.db.
+Istodobno modul za logiranje (u Data.db je to uređaj External Logger, tipa InfluxDbLoggerExtern) pošalje zapis o toj promjeni u Influx, pod imenom measurementa Management.
+
+InfluxDB sprema sve vremenske zapise. Većina su prava mjerenja (dubina, struje, tlakovi…), a Management je isto measurement, samo što u njemu nisu mjerenja nego zapisi o promjenama konfiguracije.
+
+Data.db je ta konfiguracija: uređaji, signali, adrese, alarmi i PID parametri.
+
+Data.db sadrži samo trenutnu konfiguraciju;
+Management u Influxu sadrži povijest, tj. svaku promjenu s vremenom.

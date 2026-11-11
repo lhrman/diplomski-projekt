@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <title>ROVD analiza</title>
+</head>
+<body>
+  <h1>ROVD analiza</h1>
+  <p id="status">Učitavanje…</p>
+  <button id="run">Ažuriraj podatke</button>
+
+  <p>
+    Minimalno trajanje (ms):
+    <input id="minms" type="number" value="2000" step="100">
+    <button id="search">Prikaži</button>
+  </p>
+  <p id="count"></p>
+  <table border="1">
+     <thead><tr><th>Početak (Zagreb)</th><th>Trajanje (s)</th></tr></thead>
+     <tbody id="rows"></tbody>
+  </table>
+
+  <script>
+    async function refreshStatus() {
+      const s = await (await fetch("/api/status")).json();
+      const status = document.getElementById("status");
+      const button = document.getElementById("run");
+
+        if (s.running) {
+            if (s.progress.length > 0) {
+                const p = s.progress[0];
+                status.textContent = `Podaci nedostupni – izračun u tijeku: ${p.percent} % ` +
+                    `(obrađeno do ${new Date(p.done_until).toLocaleString("hr-HR")})`;
+            } else {
+                status.textContent = "Podaci nedostupni – izračun u tijeku";
+            }
+            button.disabled = true;
+            setTimeout(refreshStatus, 2000);
+        }
+    
+        else {
+        const p = s.progress[0];
+        status.textContent = p
+            ? `${p.signal}: obrađeno do ${new Date(p.done_until).toLocaleString("hr-HR")}`
+            : "Analiza još nije pokrenuta";
+        button.disabled = false;
+        loadGaps();
+      }
+    }
+    document.getElementById("run").onclick = async () => {
+      await fetch("/api/run", { method: "POST" });
+      refreshStatus();
+    };
+
+    async function loadGaps() {
+        const minms = document.getElementById("minms").value;
+        const res = await (await fetch(`/api/gaps?min_ms=${minms}`)).json();
+
+        document.getElementById("count").textContent = `Pronađeno: ${res.total}`;
+        document.getElementById("rows").innerHTML = res.rows.map(r => `
+            <tr>
+            <td>${new Date(r.start_utc).toLocaleString("hr-HR", { timeZone: "Europe/Zagreb" })}</td>
+            <td>${(r.gap_ms / 1000).toFixed(2)}</td>
+            </tr>`).join("");
+    }
+
+    document.getElementById("search").onclick = loadGaps;
+
+    refreshStatus();
+  </script>
+</body>
+</html>

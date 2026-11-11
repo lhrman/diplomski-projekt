@@ -1,0 +1,913 @@
+Ukupno measurementa: 1410; relevantnih po kljucnim rijecima: 74
+================================================================================
+
+### 4K SFP Status
+  polja: ['SystemMessage']
+  tagovi: ['DeviceName', 'MachineName', 'Status', 'Type']
+    DeviceName = ['Camera SDI 4K']
+    MachineName = ['ROVD']
+    Status = ['Ok']
+    Type = ['SYS']
+  [SystemMessage] od 2026-05-13T07:18:49.618Z do 2026-07-09T05:15:15.483Z | prva vrijednost: '0' | zadnja: '0'
+
+### 4K SFP Status 1
+  polja: ['SystemMessage']
+  tagovi: ['DeviceName', 'MachineName', 'Status', 'Type']
+    DeviceName = ['Camera SDI 4K']
+    MachineName = ['ROVD']
+    Status = ['Ok']
+    Type = ['SYS']
+  [SystemMessage] od 2026-05-13T07:18:45.892Z do 2026-05-13T07:18:45.892Z | prva vrijednost: '0' | zadnja: '0'
+
+### Acoustic Camera Psu Status
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['SURVEY']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['LinearScaling']
+    Status = ['Ok']
+    Type = ['IN']
+    Unit = [' ']
+  [RawValue] od 2026-04-13T16:59:13.59Z do 2026-04-30T13:10:56.334Z | prva vrijednost: '0' | zadnja: '0'
+  [Value] od 2026-04-13T16:59:13.59Z do 2026-04-30T13:10:56.334Z | prva vrijednost: '0' | zadnja: '0'
+
+### Altitude
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['Supervisor']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['LinearScaling']
+    Status = ['Ok']
+    Type = ['Link']
+    Unit = ['m']
+  [RawValue] od 2026-05-11T12:28:08.9Z do 2026-07-10T10:57:42.642Z | prva vrijednost: '0' | zadnja: '0'
+  [Value] od 2026-05-11T12:28:08.9Z do 2026-07-10T10:57:42.642Z | prva vrijednost: '0' | zadnja: '0'
+
+### Auto Depth Button
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['Console Pilot']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['BoolScaling']
+    Status = ['Ok']
+    Type = ['DI']
+    Unit = [' ']
+  [RawValue] od 2026-04-02T15:52:10.456Z do 2026-07-10T11:18:26.634Z | prva vrijednost: '1' | zadnja: '0'
+  [Value] od 2026-04-02T15:52:10.456Z do 2026-07-10T11:18:26.634Z | prva vrijednost: '1' | zadnja: '0'
+
+### Auto DepthAltitude EnableAltitude
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type']
+    DeviceName = ['Pilot']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['Button']
+  [RawValue] od 2026-05-12T08:53:16.093Z do 2026-07-10T11:05:54.035Z | prva vrijednost: '0' | zadnja: '0'
+  [Value] od 2026-05-12T08:53:16.093Z do 2026-07-10T11:05:54.035Z | prva vrijednost: '0' | zadnja: '0'
+
+### Auto DepthAltitude EnableDepth
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type']
+    DeviceName = ['Pilot']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['Button']
+  [RawValue] od 2026-05-12T08:53:16.093Z do 2026-07-10T11:05:54.035Z | prva vrijednost: '0' | zadnja: '0'
+  [Value] od 2026-05-12T08:53:16.093Z do 2026-07-10T11:05:54.035Z | prva vrijednost: '0' | zadnja: '0'
+
+### Auto DepthAltitude Setpoint
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['Pilot']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['AI']
+    Unit = ['m']
+  [RawValue] od 2026-06-11T12:37:04.794Z do 2026-07-10T10:51:05.455Z | prva vrijednost: '0' | zadnja: '66.07'
+  [Value] od 2026-06-11T12:37:04.794Z do 2026-07-10T10:51:05.455Z | prva vrijednost: '0' | zadnja: '66.07'
+
+### Auto DepthAltitude SetpointInc
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['Pilot']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['Real']
+    Unit = ['m']
+  [RawValue] od 2026-06-11T12:37:04.916Z do 2026-07-10T10:50:59.421Z | prva vrijednost: '0' | zadnja: '0'
+  [Value] od 2026-06-11T12:37:04.916Z do 2026-07-10T10:50:59.421Z | prva vrijednost: '0' | zadnja: '0'
+
+### Auto Heading Button
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['Console Pilot']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['BoolScaling']
+    Status = ['Ok']
+    Type = ['DI']
+    Unit = [' ']
+  [RawValue] od 2026-04-02T15:52:10.456Z do 2026-07-10T11:18:26.634Z | prva vrijednost: '0' | zadnja: '0'
+  [Value] od 2026-04-02T15:52:10.456Z do 2026-07-10T11:18:26.634Z | prva vrijednost: '0' | zadnja: '0'
+
+### Auto Heading Enable
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type']
+    DeviceName = ['Pilot']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['Button']
+  [RawValue] od 2026-05-12T08:53:16.093Z do 2026-07-10T11:05:54.035Z | prva vrijednost: '0' | zadnja: '0'
+  [Value] od 2026-05-12T08:53:16.093Z do 2026-07-10T11:05:54.035Z | prva vrijednost: '0' | zadnja: '0'
+
+### Auto Heading Setpoint
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['Pilot']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['AI']
+    Unit = ['°']
+  [RawValue] od 2026-05-12T15:35:34.043Z do 2026-07-10T10:55:44.169Z | prva vrijednost: '225.77' | zadnja: '349.89'
+  [Value] od 2026-05-12T15:35:34.043Z do 2026-07-10T10:55:44.169Z | prva vrijednost: '225.77' | zadnja: '349.89'
+
+### Auto Heading Sp Increments
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['Pilot']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['Real']
+    Unit = ['°']
+  [RawValue] od 2026-05-18T14:05:45.552Z do 2026-07-10T10:55:38.187Z | prva vrijednost: '0' | zadnja: '0'
+  [Value] od 2026-05-18T14:05:45.552Z do 2026-07-10T10:55:38.187Z | prva vrijednost: '0' | zadnja: '0'
+
+### AutoHeading_D
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type']
+    DeviceName = ['Pilot']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['Real']
+  [RawValue] od 2026-05-18T14:05:45.427Z do 2026-07-10T10:55:38.187Z | prva vrijednost: '0' | zadnja: '0'
+  [Value] od 2026-05-18T14:05:45.427Z do 2026-07-10T10:55:38.187Z | prva vrijednost: '0' | zadnja: '0'
+
+### AutoHeading_Error
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type']
+    DeviceName = ['Pilot']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['Real']
+  [RawValue] od 2026-05-18T14:05:45.427Z do 2026-07-10T10:55:38.187Z | prva vrijednost: '0' | zadnja: '0.00471238931640983'
+  [Value] od 2026-05-18T14:05:45.427Z do 2026-07-10T10:55:38.187Z | prva vrijednost: '0' | zadnja: '0.00471238931640983'
+
+### AutoHeading_I
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type']
+    DeviceName = ['Pilot']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Type = ['Real']
+  [RawValue] od 2026-05-18T14:05:45.427Z do 2026-07-10T10:55:38.187Z | prva vrijednost: '0' | zadnja: '4.03516101837158'
+  [Value] od 2026-05-18T14:05:45.427Z do 2026-07-10T10:55:38.187Z | prva vrijednost: '0' | zadnja: '4.03516101837158'
+
+### AutoHeading_Out
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type']
+    DeviceName = ['Pilot']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['Real']
+  [RawValue] od 2026-05-18T14:05:45.427Z do 2026-07-10T10:55:38.187Z | prva vrijednost: '0' | zadnja: '5.48419857025146'
+  [Value] od 2026-05-18T14:05:45.427Z do 2026-07-10T10:55:38.187Z | prva vrijednost: '0' | zadnja: '5.48419857025146'
+
+### AutoHeading_P
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type']
+    DeviceName = ['Pilot']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['Real']
+  [RawValue] od 2026-05-18T14:05:45.427Z do 2026-07-10T10:55:38.187Z | prva vrijednost: '0' | zadnja: '1.44903743267059'
+  [Value] od 2026-05-18T14:05:45.427Z do 2026-07-10T10:55:38.187Z | prva vrijednost: '0' | zadnja: '1.44903743267059'
+
+### AutoHeading_WindUp
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type']
+    DeviceName = ['Pilot']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['Real']
+  [RawValue] od 2026-05-18T14:05:45.427Z do 2026-07-10T10:55:38.187Z | prva vrijednost: '1' | zadnja: '0'
+  [Value] od 2026-05-18T14:05:45.427Z do 2026-07-10T10:55:38.187Z | prva vrijednost: '1' | zadnja: '0'
+
+### Change Altitude Btn
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['Supervisor']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['BUTTON']
+    Unit = [' ']
+  [RawValue] od 2026-04-02T15:52:10.459Z do 2026-07-10T11:18:26.634Z | prva vrijednost: '0' | zadnja: '0'
+  [Value] od 2026-04-02T15:52:10.459Z do 2026-07-10T11:18:26.634Z | prva vrijednost: '0' | zadnja: '0'
+
+### Console Powered
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['Console Pilot']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['BoolScaling']
+    Status = ['Ok']
+    Type = ['DO']
+    Unit = [' ']
+  [RawValue] od 2026-04-02T15:52:10.456Z do 2026-07-10T11:18:26.634Z | prva vrijednost: '1' | zadnja: '1'
+  [Value] od 2026-04-02T15:52:10.456Z do 2026-07-10T11:18:26.634Z | prva vrijednost: '1' | zadnja: '1'
+
+### CovAltitude
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['Pilot']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['Real']
+    Unit = [' ']
+  [RawValue] od 2026-04-02T15:52:10.458Z do 2026-04-02T16:15:29.278Z | prva vrijednost: '10' | zadnja: '10'
+  [Value] od 2026-04-02T15:52:10.458Z do 2026-04-02T16:15:29.278Z | prva vrijednost: '10' | zadnja: '10'
+
+### Dvl Altitude
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['ROV DVL']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['LinearScaling']
+    Status = ['Ok']
+    Type = ['AI']
+    Unit = ['m']
+  [RawValue] od 2026-06-11T14:51:48.826Z do 2026-07-10T10:57:42.522Z | prva vrijednost: '0' | zadnja: '0'
+  [Value] od 2026-06-11T14:51:48.826Z do 2026-07-10T10:57:42.522Z | prva vrijednost: '0' | zadnja: '0'
+
+### Dvl Depth
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['ROV DVL']
+    MachineName = ['ROVD']
+    Offset = ['-1.9', '0']
+    Scaler = ['LinearScaling']
+    Status = ['Ok']
+    Type = ['AI']
+    Unit = ['m']
+  [RawValue] od 2026-05-19T13:59:41.104Z do 2026-07-10T10:57:42.522Z | prva vrijednost: '0' | zadnja: '0'
+  [Value] od 2026-05-19T13:59:41.104Z do 2026-07-10T10:57:42.522Z | prva vrijednost: '0' | zadnja: '-1.9'
+
+### Enable Auto Depth
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['Pilot']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['Button']
+    Unit = [' ']
+  [RawValue] od 2026-04-02T15:52:10.457Z do 2026-04-02T16:15:29.278Z | prva vrijednost: '0' | zadnja: '0'
+  [Value] od 2026-04-02T15:52:10.457Z do 2026-04-02T16:15:29.278Z | prva vrijednost: '0' | zadnja: '0'
+
+### Enable Auto Heading
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['Pilot']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['Button']
+    Unit = [' ']
+  [RawValue] od 2026-04-02T15:52:10.457Z do 2026-04-02T16:15:29.278Z | prva vrijednost: '0' | zadnja: '0'
+  [Value] od 2026-04-02T15:52:10.457Z do 2026-04-02T16:15:29.278Z | prva vrijednost: '0' | zadnja: '0'
+
+### End Stops Actual Status
+  polja: ['RawValue', 'UserMessage', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['Fore PanAndTilt', 'Spare PanAndTilt']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['DI', 'USR']
+    Unit = [' ']
+  [RawValue] od 2026-04-09T16:18:55.44Z do 2026-07-10T10:57:36.542Z | prva vrijednost: '0' | zadnja: '1'
+  [UserMessage] od 2026-05-25T09:39:46.926Z do 2026-07-05T09:40:28.878Z | prva vrijednost: '?' | zadnja: '?'
+  [Value] od 2026-04-09T16:18:55.44Z do 2026-07-10T10:57:36.542Z | prva vrijednost: '0' | zadnja: '1'
+
+### End Stops Status
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['Fore PanAndTilt', 'Spare PanAndTilt']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['DO']
+    Unit = [' ']
+  [RawValue] od 2026-04-09T16:18:55.44Z do 2026-07-10T10:57:36.541Z | prva vrijednost: '0' | zadnja: '1'
+  [Value] od 2026-04-09T16:18:55.44Z do 2026-07-10T10:57:36.541Z | prva vrijednost: '0' | zadnja: '1'
+
+### EstimatorCovAltitude
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type']
+    DeviceName = ['Pilot']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['Real']
+  [RawValue] od 2026-05-12T08:53:16.094Z do 2026-07-10T11:05:54.035Z | prva vrijednost: '0.1' | zadnja: '10'
+  [Value] od 2026-05-12T08:53:16.094Z do 2026-07-10T11:05:54.035Z | prva vrijednost: '0.1' | zadnja: '10'
+
+### EstimatorStateAltitude
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['Pilot']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['NotAvailable', 'Ok']
+    Type = ['Real']
+    Unit = ['m']
+  [RawValue] od 2026-05-12T09:16:48.448Z do 2026-07-10T11:05:54.035Z | prva vrijednost: '0' | zadnja: '0.0000000000000000000000000000000000000000000000000000000000'
+  [Value] od 2026-05-12T09:16:48.448Z do 2026-07-10T11:05:54.035Z | prva vrijednost: '0' | zadnja: '0.0000000000000000000000000000000000000000000000000000000000'
+
+### EstimatorStateYawHeading
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['Pilot']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['NotAvailable', 'Ok']
+    Type = ['Real']
+    Unit = ['°']
+  [RawValue] od 2026-05-12T08:53:16.199Z do 2026-07-10T11:05:54.035Z | prva vrijednost: '225.19856262207' | zadnja: '236.637512207031'
+  [Value] od 2026-05-12T08:53:16.199Z do 2026-07-10T11:05:54.035Z | prva vrijednost: '225.19856262207' | zadnja: '236.637512207031'
+
+### GYROCOMPASS Heading
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['ROV GYROCOMPASS']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['LinearScaling']
+    Status = ['Ok']
+    Type = ['Real']
+    Unit = ['°']
+  [RawValue] od 2026-05-12T07:59:25.267Z do 2026-07-10T11:05:46.046Z | prva vrijednost: '224.91' | zadnja: '236.62'
+  [Value] od 2026-05-12T07:59:25.267Z do 2026-07-10T11:05:46.046Z | prva vrijednost: '224.91' | zadnja: '236.62'
+
+### HD SFP Status
+  polja: ['SystemMessage']
+  tagovi: ['DeviceName', 'MachineName', 'Status', 'Type']
+    DeviceName = ['Camera SDI HD']
+    MachineName = ['ROVD']
+    Status = ['Ok']
+    Type = ['SYS']
+  [SystemMessage] od 2026-05-13T07:19:27.506Z do 2026-07-09T05:15:15.482Z | prva vrijednost: '0' | zadnja: '0'
+
+### Heading
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['Supervisor']
+    MachineName = ['ROVD']
+    Offset = ['0', '100', '40']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['Link']
+    Unit = ['°']
+  [RawValue] od 2026-05-12T07:59:25.381Z do 2026-07-10T11:05:46.152Z | prva vrijednost: '224.91' | zadnja: '236.62'
+  [Value] od 2026-05-12T07:59:25.381Z do 2026-07-10T11:05:46.152Z | prva vrijednost: '224.91' | zadnja: '236.62'
+
+### Heading Speed
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['Supervisor']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['LinearScaling']
+    Status = ['Ok']
+    Type = ['Link']
+    Unit = ['°/s']
+  [RawValue] od 2026-05-12T07:46:49.843Z do 2026-07-10T11:05:46.155Z | prva vrijednost: '0' | zadnja: '0.002'
+  [Value] od 2026-05-12T07:46:49.843Z do 2026-07-10T11:05:46.155Z | prva vrijednost: '0' | zadnja: '0.002'
+
+### Horn Sound Status
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type']
+    DeviceName = ['Supervisor']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['DI']
+  [RawValue] od 2026-07-05T13:04:37.385Z do 2026-07-10T11:18:26.634Z | prva vrijednost: '0' | zadnja: '0'
+  [Value] od 2026-07-05T13:04:37.385Z do 2026-07-10T11:18:26.634Z | prva vrijednost: '0' | zadnja: '0'
+
+### INS Heading
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['ROV INS']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['LinearScaling']
+    Status = ['Ok']
+    Type = ['AI']
+    Unit = ['°']
+  [RawValue] od 2026-06-12T10:15:31.85Z do 2026-07-10T10:57:42.521Z | prva vrijednost: '72.24' | zadnja: '284.18'
+  [Value] od 2026-06-12T10:15:31.85Z do 2026-07-10T10:57:42.521Z | prva vrijednost: '72.24' | zadnja: '284.18'
+
+### INS Psu Status
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['SURVEY']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['LinearScaling']
+    Status = ['Ok']
+    Type = ['IN']
+    Unit = [' ']
+  [RawValue] od 2026-04-13T16:59:13.59Z do 2026-07-10T11:18:26.634Z | prva vrijednost: '0' | zadnja: '0'
+  [Value] od 2026-04-13T16:59:13.59Z do 2026-07-10T11:18:26.634Z | prva vrijednost: '0' | zadnja: '0'
+
+### INS_DVL Heading
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['ROV INS_DVL']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['LinearScaling']
+    Status = ['Ok']
+    Type = ['AI']
+    Unit = ['°']
+  [RawValue] od 2026-05-13T13:42:28.384Z do 2026-06-12T10:15:29.225Z | prva vrijednost: '135.42' | zadnja: '72.23'
+  [Value] od 2026-05-13T13:42:28.384Z do 2026-06-12T10:15:29.225Z | prva vrijednost: '135.42' | zadnja: '72.23'
+
+### INS_DVL HeadingStdDev
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['ROV INS_DVL']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['LinearScaling']
+    Status = ['Ok']
+    Type = ['AI']
+    Unit = ['°']
+  [RawValue] od 2026-05-13T13:42:28.518Z do 2026-06-12T10:15:29.226Z | prva vrijednost: '0.504' | zadnja: '0.785'
+  [Value] od 2026-05-13T13:42:28.518Z do 2026-06-12T10:15:29.226Z | prva vrijednost: '0.504' | zadnja: '0.785'
+
+### KeepAlive Enabled
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['PDU PLC']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['LinearScaling']
+    Status = ['Ok']
+    Type = ['AO']
+    Unit = [' ']
+  [RawValue] od 2026-04-02T15:52:10.455Z do 2026-07-10T11:18:26.634Z | prva vrijednost: '0' | zadnja: '1'
+  [Value] od 2026-04-02T15:52:10.455Z do 2026-07-10T11:18:26.634Z | prva vrijednost: '0' | zadnja: '1'
+
+### KeepAlive Flag
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['PDU PLC']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['BoolScaling']
+    Status = ['Ok']
+    Type = ['AI']
+    Unit = [' ']
+  [RawValue] od 2026-04-02T15:52:10.455Z do 2026-07-10T11:18:26.634Z | prva vrijednost: '0' | zadnja: '1'
+  [Value] od 2026-04-02T15:52:10.455Z do 2026-07-10T11:18:26.634Z | prva vrijednost: '0' | zadnja: '1'
+
+### Multibeam Psu Status
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['SURVEY']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['LinearScaling']
+    Status = ['Ok']
+    Type = ['IN']
+    Unit = [' ']
+  [RawValue] od 2026-04-30T13:09:55.113Z do 2026-07-10T11:18:26.634Z | prva vrijednost: '0' | zadnja: '0'
+  [Value] od 2026-04-30T13:09:55.113Z do 2026-07-10T11:18:26.634Z | prva vrijednost: '0' | zadnja: '0'
+
+### NAV ROV Depth
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['NAV']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['IN']
+    Unit = ['m']
+  [RawValue] od 2026-05-13T12:18:42.963Z do 2026-07-10T11:18:26.634Z | prva vrijednost: '0' | zadnja: '0'
+  [Value] od 2026-05-13T12:18:42.963Z do 2026-07-10T11:18:26.634Z | prva vrijednost: '0' | zadnja: '0'
+
+### NAV ROV Heading
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['NAV']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['IN']
+    Unit = ['°']
+  [RawValue] od 2026-05-13T12:18:42.963Z do 2026-07-10T11:18:26.634Z | prva vrijednost: '0' | zadnja: '284.1'
+  [Value] od 2026-05-13T12:18:42.963Z do 2026-07-10T11:18:26.634Z | prva vrijednost: '0' | zadnja: '284.1'
+
+### POE CONSOLE STATUS
+  polja: ['RawValue', 'SystemMessage', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['Eth Switch 1']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['LinearScaling', 'ValueToString']
+    Status = ['AlarmAcknowledged', 'AlarmHigh', 'AlarmHighHigh', 'Ok']
+    Type = ['AI', 'SYS']
+    Unit = ['mA']
+  [RawValue] od 2026-06-15T08:28:02.227Z do 2026-07-10T11:18:26.634Z | prva vrijednost: '4160' | zadnja: '4160'
+  [SystemMessage] od 2026-06-15T08:27:44.769Z do 2026-07-04T16:46:26.418Z | prva vrijednost: 'POE CONSOLE OFF' | zadnja: 'POE CONSOLE ERROR'
+  [Value] od 2026-06-15T08:28:02.227Z do 2026-07-10T11:18:26.634Z | prva vrijednost: '4160' | zadnja: '4160'
+
+### Pan Tilt Invert Status
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['Fore PanAndTilt', 'Spare PanAndTilt']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['AI']
+    Unit = [' ']
+  [RawValue] od 2026-04-09T16:18:55.44Z do 2026-07-07T17:02:41.424Z | prva vrijednost: '0' | zadnja: '0'
+  [Value] od 2026-04-09T16:18:55.44Z do 2026-07-07T17:02:41.424Z | prva vrijednost: '0' | zadnja: '0'
+
+### Pan Tilt Status
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['Fore PanAndTilt', 'Spare PanAndTilt']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['DO']
+    Unit = [' ']
+  [RawValue] od 2026-04-09T16:18:55.44Z do 2026-07-10T10:57:36.541Z | prva vrijednost: '1' | zadnja: '1'
+  [Value] od 2026-04-09T16:18:55.44Z do 2026-07-10T10:57:36.541Z | prva vrijednost: '1' | zadnja: '1'
+
+### Photogrammetry Psu Status
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['SURVEY']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['LinearScaling']
+    Status = ['Ok']
+    Type = ['IN']
+    Unit = [' ']
+  [RawValue] od 2026-04-30T13:11:05.372Z do 2026-04-30T14:29:18.758Z | prva vrijednost: '0' | zadnja: '16.89'
+  [Value] od 2026-04-30T13:11:05.372Z do 2026-04-30T14:29:18.758Z | prva vrijednost: '0' | zadnja: '16.89'
+
+### ROV Altitude
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['ROV Altimeter']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['LinearScaling']
+    Status = ['Ok']
+    Type = ['Real']
+    Unit = ['m']
+  [RawValue] od 2026-05-11T12:28:08.768Z do 2026-07-10T10:57:28.443Z | prva vrijednost: '0' | zadnja: '0'
+  [Value] od 2026-05-11T12:28:08.768Z do 2026-07-10T10:57:28.443Z | prva vrijednost: '0' | zadnja: '0'
+
+### ROV Depth
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['ROV Depth Sensor']
+    MachineName = ['ROVD']
+    Offset = ['-11.83', '-9.8']
+    Scaler = ['LinearScaling']
+    Status = ['Ok']
+    Type = ['AI']
+    Unit = ['m']
+  [RawValue] od 2026-05-11T09:12:18.647Z do 2026-07-10T10:57:28.443Z | prva vrijednost: '9.72' | zadnja: '9.63'
+  [Value] od 2026-05-11T09:12:18.647Z do 2026-07-10T10:57:28.443Z | prva vrijednost: '-0.0800000000000001' | zadnja: '-2.2'
+
+### ROV Depth Sensor Psu
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['ROV Junction Box']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['DI', 'DO']
+    Unit = [' ']
+  [RawValue] od 2026-05-05T07:34:35.762Z do 2026-07-10T11:18:12.216Z | prva vrijednost: '0' | zadnja: '0'
+  [Value] od 2026-05-05T07:34:35.762Z do 2026-07-10T11:18:12.216Z | prva vrijednost: '0' | zadnja: '0'
+
+### ROV Depth Sensor Psu Overload
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type']
+    DeviceName = ['ROV Junction Box']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['DI']
+  [RawValue] od 2026-07-02T08:29:51.566Z do 2026-07-10T11:18:12.216Z | prva vrijednost: '0' | zadnja: '0'
+  [Value] od 2026-07-02T08:29:51.566Z do 2026-07-10T11:18:12.216Z | prva vrijednost: '0' | zadnja: '0'
+
+### SFP 1 Status
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type']
+    DeviceName = ['Eth Switch']
+    MachineName = ['SURVEY']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['AI']
+  [RawValue] od 2026-07-04T13:57:31.911Z do 2026-07-10T12:37:55.716Z | prva vrijednost: '0' | zadnja: '0'
+  [Value] od 2026-07-04T13:57:31.911Z do 2026-07-10T12:37:55.716Z | prva vrijednost: '0' | zadnja: '0'
+
+### SFP 2 Status
+  polja: ['RawValue', 'SystemMessage', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['Eth Switch', 'Eth Switch 1', 'Eth Switch 2']
+    MachineName = ['ROVD', 'SURVEY']
+    Offset = ['0']
+    Scaler = ['None', 'ValueToString']
+    Status = ['Ok']
+    Type = ['AI', 'SYS']
+    Unit = [' ']
+  [RawValue] od 2026-04-09T16:18:55.44Z do 2026-07-07T21:11:01.895Z | prva vrijednost: '2' | zadnja: '0'
+  [SystemMessage] od 2026-04-15T12:10:34.964Z do 2026-05-28T13:57:39.386Z | prva vrijednost: 'Rx LOS State' | zadnja: 'Rx LOS State'
+  [Value] od 2026-04-09T16:18:55.44Z do 2026-07-07T21:11:01.895Z | prva vrijednost: '2' | zadnja: '0'
+
+### SFP Status
+  polja: ['SystemMessage']
+  tagovi: ['DeviceName', 'MachineName', 'Status', 'Type']
+    DeviceName = ['Camera SDI HD']
+    MachineName = ['ROVD']
+    Status = ['Ok']
+    Type = ['SYS']
+  [SystemMessage] od 2026-04-02T15:52:10.459Z do 2026-05-13T06:32:31.008Z | prva vrijednost: '13066' | zadnja: '0'
+
+### SFP Status 1
+  polja: ['SystemMessage']
+  tagovi: ['DeviceName', 'MachineName', 'Status', 'Type']
+    DeviceName = ['Camera SDI 4K', 'Camera SDI HD1']
+    MachineName = ['ROVD']
+    Status = ['Ok']
+    Type = ['SYS']
+  [SystemMessage] od 2026-05-12T17:35:28.549Z do 2026-05-13T06:32:05.967Z | prva vrijednost: '0' | zadnja: '0'
+
+### Ship Heading
+  polja: ['RawValue', 'UserMessage', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['NAV', 'ROV']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['LinearScaling', 'None']
+    Status = ['Ok']
+    Type = ['IN', 'USR']
+    Unit = ['°']
+  [RawValue] od 2026-04-02T15:52:10.458Z do 2026-07-10T11:18:26.634Z | prva vrijednost: '525' | zadnja: '277.8'
+  [UserMessage] od 2026-05-13T12:18:42.963Z do 2026-05-13T12:20:43.982Z | prva vrijednost: '13-05-2026' | zadnja: '12:20:44.000'
+  [Value] od 2026-04-02T15:52:10.458Z do 2026-07-10T11:18:26.634Z | prva vrijednost: '525' | zadnja: '277.8'
+
+### StateAltitude
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['Pilot']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['Real']
+    Unit = ['m']
+  [RawValue] od 2026-04-02T15:52:10.457Z do 2026-04-02T16:15:29.278Z | prva vrijednost: '0' | zadnja: '0'
+  [Value] od 2026-04-02T15:52:10.457Z do 2026-04-02T16:15:29.278Z | prva vrijednost: '0' | zadnja: '0'
+
+### StateYawHeading
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['Pilot']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['Real']
+    Unit = ['°']
+  [RawValue] od 2026-04-02T15:52:10.457Z do 2026-04-02T16:15:29.278Z | prva vrijednost: '4.04300785064697' | zadnja: '234.891204833984'
+  [Value] od 2026-04-02T15:52:10.457Z do 2026-04-02T16:15:29.278Z | prva vrijednost: '4.04300785064697' | zadnja: '234.891204833984'
+
+### Status Auto Altitude
+  polja: ['SystemMessage']
+  tagovi: ['DeviceName', 'MachineName', 'Status', 'Type']
+    DeviceName = ['Pilot']
+    MachineName = ['ROVD']
+    Status = ['Ok']
+    Type = ['SYS']
+  [SystemMessage] od 2026-05-12T15:35:49.312Z do 2026-07-08T15:38:35.951Z | prva vrijednost: 'SensorStatusNA' | zadnja: ''
+
+### Status Auto Depth
+  polja: ['SystemMessage']
+  tagovi: ['DeviceName', 'MachineName', 'Status', 'Type']
+    DeviceName = ['Pilot']
+    MachineName = ['ROVD']
+    Status = ['Ok']
+    Type = ['SYS']
+  [SystemMessage] od 2026-05-12T15:35:55.728Z do 2026-07-09T07:45:11.708Z | prva vrijednost: 'SensorStatusNA' | zadnja: ''
+
+### Status Auto Heading
+  polja: ['SystemMessage']
+  tagovi: ['DeviceName', 'MachineName', 'Status', 'Type']
+    DeviceName = ['Pilot']
+    MachineName = ['ROVD']
+    Status = ['Ok']
+    Type = ['SYS']
+  [SystemMessage] od 2026-05-12T15:35:34.045Z do 2026-07-10T10:51:12.119Z | prva vrijednost: 'Thruster Disabled' | zadnja: ''
+
+### Status Auto Pitch
+  polja: ['SystemMessage']
+  tagovi: ['DeviceName', 'MachineName', 'Status', 'Type']
+    DeviceName = ['Pilot']
+    MachineName = ['ROVD']
+    Status = ['Ok']
+    Type = ['SYS']
+  [SystemMessage] od 2026-05-12T15:35:53.525Z do 2026-07-07T17:35:55.069Z | prva vrijednost: 'Thruster Disabled' | zadnja: 'SensorStatusNA'
+
+### Status Auto Position
+  polja: ['SystemMessage']
+  tagovi: ['DeviceName', 'MachineName', 'Status', 'Type']
+    DeviceName = ['Pilot']
+    MachineName = ['ROVD']
+    Status = ['Ok']
+    Type = ['SYS']
+  [SystemMessage] od 2026-05-12T15:35:51.056Z do 2026-07-09T10:09:45.644Z | prva vrijednost: 'SensorStatusNA' | zadnja: ''
+
+### Surface SFP 1390/1410 Status
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['Eth Switch', 'Eth Switch 1']
+    MachineName = ['ROVD', 'SURVEY']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['AI']
+    Unit = [' ']
+  [RawValue] od 2026-04-20T13:14:59.313Z do 2026-07-10T12:37:55.716Z | prva vrijednost: '2' | zadnja: '2'
+  [Value] od 2026-04-20T13:14:59.313Z do 2026-07-10T12:37:55.716Z | prva vrijednost: '2' | zadnja: '2'
+
+### Surface SFP 1430/1450 Status
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['Eth Switch 1']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['AI']
+    Unit = [' ']
+  [RawValue] od 2026-04-09T16:18:55.44Z do 2026-07-07T21:11:01.895Z | prva vrijednost: '2' | zadnja: '2'
+  [Value] od 2026-04-09T16:18:55.44Z do 2026-07-07T21:11:01.895Z | prva vrijednost: '2' | zadnja: '2'
+
+### Surface SFP 1470/1490 Status
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['Eth Switch 2']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['AI']
+    Unit = [' ']
+  [RawValue] od 2026-04-09T16:18:55.44Z do 2026-07-07T21:11:01.895Z | prva vrijednost: '2' | zadnja: '0'
+  [Value] od 2026-04-09T16:18:55.44Z do 2026-07-07T21:11:01.895Z | prva vrijednost: '2' | zadnja: '0'
+
+### Surface SFP 1510/1530 Status
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type']
+    DeviceName = ['Eth Switch 2']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['AI']
+  [RawValue] od 2026-07-04T17:26:12.458Z do 2026-07-10T11:18:26.634Z | prva vrijednost: '0' | zadnja: '0'
+  [Value] od 2026-07-04T17:26:12.458Z do 2026-07-10T11:18:26.634Z | prva vrijednost: '0' | zadnja: '0'
+
+### TMS Altitude
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['TMS Altimeter']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['LinearScaling']
+    Status = ['NotAvailable', 'Ok']
+    Type = ['Real']
+    Unit = ['m']
+  [RawValue] od 2026-04-24T13:35:15.976Z do 2026-07-09T13:07:41.846Z | prva vrijednost: '0' | zadnja: '0.86'
+  [Value] od 2026-04-24T13:35:15.976Z do 2026-07-09T13:07:41.846Z | prva vrijednost: '0' | zadnja: '0.86'
+
+### TMS Depth
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['TMS Depth Sensor']
+    MachineName = ['ROVD']
+    Offset = ['-10.4', '-10.5', '-9.8']
+    Scaler = ['LinearScaling']
+    Status = ['Ok']
+    Type = ['AI']
+    Unit = ['m']
+  [RawValue] od 2026-04-24T14:27:08.77Z do 2026-07-10T11:18:12.216Z | prva vrijednost: '9.75' | zadnja: '9.68'
+  [Value] od 2026-04-24T14:27:08.77Z do 2026-07-10T11:18:12.216Z | prva vrijednost: '-0.0500000000000007' | zadnja: '-0.82'
+
+### TMS Depth Sensor Psu
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['TMS Output 32CH']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['DO']
+    Unit = [' ']
+  [RawValue] od 2026-04-23T15:40:18.339Z do 2026-07-10T11:18:12.216Z | prva vrijednost: '0' | zadnja: '1'
+  [Value] od 2026-04-23T15:40:18.339Z do 2026-07-10T11:18:12.216Z | prva vrijednost: '0' | zadnja: '1'
+
+### TMS Depth Sensor Psu Current
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['TMS Output 32CH']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['LinearScaling']
+    Status = ['Ok']
+    Type = ['AI']
+    Unit = ['mA']
+  [RawValue] od 2026-04-23T15:40:18.339Z do 2026-07-10T11:18:12.216Z | prva vrijednost: '4' | zadnja: '27'
+  [Value] od 2026-04-23T15:40:18.339Z do 2026-07-10T11:18:12.216Z | prva vrijednost: '0.004' | zadnja: '0.027'
+
+### TMS MAG3 Heading
+  polja: ['RawValue', 'Value']
+  tagovi: ['DeviceName', 'MachineName', 'Offset', 'Scaler', 'Status', 'Type', 'Unit']
+    DeviceName = ['TMS MAG3']
+    MachineName = ['ROVD']
+    Offset = ['0']
+    Scaler = ['None']
+    Status = ['Ok']
+    Type = ['AI']
+    Unit = ['°']
+  [RawValue] od 2026-04-24T12:34:19.375Z do 2026-07-10T11:18:12.216Z | prva vrijednost: '302.7' | zadnja: '330.6'
+  [Value] od 2026-04-24T12:34:19.375Z do 2026-07-10T11:18:12.216Z | prva vrijednost: '302.7' | zadnja: '330.6'

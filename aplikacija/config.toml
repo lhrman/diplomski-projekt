@@ -1,0 +1,67 @@
+# Postavke ROVD analize.
+# Sve granice i kriteriji su ovdje, tako da se mogu mijenjati bez diranja koda.
+# pozadina.py cita ovu datoteku pri svakom pokretanju;
+# server.py pri pokretanju, pa ga nakon promjene treba ponovno pokrenuti.
+
+[influx]
+container = "influxdb"
+bucket = "ROVD_2026_LOCAL"
+
+[obrada]
+start = "2026-04-01T00:00:00Z"    # odakle krece prva obrada
+stop = "2026-07-11T00:00:00Z"     # do kuda (kasnije: "sada")
+chunk = "1h"                      # velicina komada (moze i --chunk 6h)
+pause_s = 0.2                     # pauza izmedu upita (manje opterecenje InfluxDB-a)
+database = "analiza.db"
+
+# ---------------- rupe ----------------
+[rupe]
+signal = "Thruster Enabled"
+irregular_ms = 300                # razmak veci od ovoga se sprema
+
+# ---------------- razvrstavanje ----------------
+[razvrstavanje]
+reference = "KeepAlive Flag"      # signal s drugog uredaja (PDU PLC, povrsina)
+ref_around_s = 30                 # referenca mora raditi ovoliko prije i poslije rupe
+start_tol_s = 2.0                 # "zavrsava pokretanjem aplikacije" unutar ove tolerancije
+ref_ok_fraction = 0.5             # referenca ima >= 50 % ocekivanih zapisa -> radila je
+classify_batch = 50               # rupa po jednom upitu za razvrstavanje
+start_measurement = "Management"  # zapis pri pokretanju aplikacije
+start_field = "UserField1"
+
+# Klase (za prikaz u sucelju). Redoslijed = redoslijed u sucelju.
+[[klase]]
+id = "console_break"
+naziv = "Prekid konzole"
+opis = "Referenca se normalno zapisuje (prekid komunikacije s konzolom)."
+
+[[klase]]
+id = "logger_stop"
+naziv = "Logger stao"
+opis = "Ni referenca nema zapisa unutar rupe."
+
+[[klase]]
+id = "app_start"
+naziv = "Pokretanje aplikacije"
+opis = "Rupa zavrsava pokretanjem aplikacije."
+
+[[klase]]
+id = "nema_reference"
+naziv = "Nema reference"
+opis = "Referenca nije radila prije ili poslije rupe."
+
+[[klase]]
+id = "nejasno"
+naziv = "Nejasno"
+opis = "Referenca ima zapisa, ali manje od pola ocekivanog."
+
+# ---------------- zaroni (jos nije implementirano) ----------------
+[zaroni]
+depth_threshold_m = 100           # dublje = operativni zaron, plice = test
+min_duration_s = 60               # krace = lazni dogadaj (greska senzora)
+
+# ---------------- sucelje ----------------
+[sucelje]
+timezone = "Europe/Zagreb"
+detail_padding_s = 300            # detaljni graf: sekundi prije/poslije rupe
+detail_max_window_s = 7200        # najveci prozor za detaljni upit u Influx
