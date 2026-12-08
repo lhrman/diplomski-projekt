@@ -129,7 +129,8 @@
       "variants02": "Variants 02",
       "variants03": "Variants 03",
       "variants04": "Variants 04",
-      "variants05": "Variants 05"
+      "variants05": "Variants 05",
+      "overview": "Overview"
     },
     "widget": {
       "title": "#1 Tailwind CSS Dashboard",
@@ -1058,6 +1059,40 @@
         "accountExecutive": "Account Executive"
       },
       "noEmployees": "No employees found matching the selected criteria."
+    }
+  },
+  "rovd": {
+    "overview": {
+      "metaTitle": "Overview | ROVD analiza",
+      "metaDescription": "ROVD log analiza: pokrenite pozadinsku analizu i pogledajte ukupne rezultate.",
+      "title": "ROVD analiza",
+      "subtitle": "Pozadinska analiza ROV logova u InfluxDB. Možete nastaviti koristiti aplikaciju dok se izvršava.",
+      "serverError": "Nije moguće doći do analitičkog poslužitelja. Je li server.py pokrenut na portu 5000?",
+      "analysis": {
+        "title": "Analiza podataka",
+        "update": "Ažuriraj podatke",
+        "running": "Analiza se izvodi",
+        "idle": "Ne radi",
+        "notStarted": "Još nije započeto",
+        "processedUntil": "Obrađeno do {date}",
+        "unclassified": "{count, plural, =0 {sve rupe su klasificirane} one {# rupa nije klasificirana} other {# rupe nisu klasificirane}}",
+        "steps": {
+          "gaps": "Pronalaženje rupa",
+          "classify": "Klasificiranje rupa",
+          "dives": "Otkrivanje dubokih zarona"
+        }
+      },
+      "gaps": {
+        "title": "Rupe u podatcima konzole prema kategoriji",
+        "total": "Sve rupe u podatcima konzole",
+        "unclassified": "Nije klasificirano",
+        "duration": "ukupno {duration}"
+      },
+      "dives": {
+        "title": "Zaroni",
+        "total": "Svi zaroni",
+        "deep": "Duboki zaroni"
+      }
     }
   }
 }

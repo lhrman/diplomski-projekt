@@ -12,6 +12,10 @@
      logger_stop     ni referenca nema zapisa unutar rupe (stao logger)
      console_break   referenca se normalno zapisuje (prekid komunikacije s konzolom)
      nejasno         referenca ima zapisa, ali manje od pola ocekivanog
+3. ZARONI: najveca dubina (DEPTH) po minuti, u komadima (DIVE_CHUNK). Zaron je
+   neprekinuti niz minuta s max > DIVE_START_M (rupa u podacima prekida niz),
+   koji traje barem DIVE_MIN_MIN minuta. Duboki zaron: vrh > DEEP_M.
+   Sprema se u tablicu dives.
 
 Kad se ponovno pokrene, nastavlja od zadnjeg obradenog komada i razvrstava
 samo nove rupe (inkrementalno). Postavke su u config.toml.
@@ -55,10 +59,16 @@ CLASSIFY_BATCH = CFG["razvrstavanje"]["classify_batch"]
 START_MEASUREMENT = CFG["razvrstavanje"]["start_measurement"]
 START_FIELD = CFG["razvrstavanje"]["start_field"]
 
+#dubinski zaroni
+DEPTH = CFG["zaroni"]["depth"]
+DIVE_START_M = CFG["zaroni"]["dive_start_m"]
+DIVE_MIN_MIN = CFG["zaroni"]["dive_min_min"]
+DEEP_M = CFG["zaroni"]["deep_m"]
+DIVE_CHUNK = config.parse_duration(CFG["zaroni"]["dive_chunk"])
+
 
 class InfluxError(RuntimeError):
     pass
-
 
 # ---------------- pomocne funkcije ----------------
 def query(flux):
@@ -78,6 +88,10 @@ def query(flux):
             rows.append(dict(zip(header, row)))
     return rows
 
+def parse_chunk(arg):
+    n, unit = int(arg[:-1]), arg[-1]
+    return {"h": timedelta(hours=n), "d": timedelta(days=n), "m": timedelta(minutes=n)}[unit]
+
 
 def open_db(reset=False):
     """gaps      - pronadeni nepravilni razmaci (+ klasa nakon razvrstavanja)
@@ -86,33 +100,32 @@ def open_db(reset=False):
     if reset:
         db.execute("DROP TABLE IF EXISTS gaps")
         db.execute("DROP TABLE IF EXISTS progress")
+        db.execute("DROP TABLE IF EXISTS dives")
     db.execute("""CREATE TABLE IF NOT EXISTS gaps (
         signal TEXT, start_utc TEXT, end_utc TEXT, gap_ms INTEGER,
         klasa TEXT, ref_zapisa INTEGER, ref_ocekivano INTEGER,
         PRIMARY KEY (signal, end_utc))""")
-    # starija baza nema stupce za klasu -> dodaj ih (postojeci retci ostaju, klasa = NULL)
-    existing = {r[1] for r in db.execute("PRAGMA table_info(gaps)")}
-    for col, typ in (("klasa", "TEXT"), ("ref_zapisa", "INTEGER"), ("ref_ocekivano", "INTEGER")):
-        if col not in existing:
-            db.execute(f"ALTER TABLE gaps ADD COLUMN {col} {typ}")
     db.execute("""CREATE TABLE IF NOT EXISTS progress (
         signal TEXT PRIMARY KEY, done_until TEXT, last_record TEXT)""")
+    db.execute("""CREATE TABLE IF NOT EXISTS dives (
+        start_utc TEXT PRIMARY KEY, end_utc TEXT, trajanje_min INTEGER,
+        vrh_m REAL, duboki INTEGER)""")
     db.commit()
+         
     return db
 
-
-def load_progress(db):
+def load_progress(db, signal):
     """Dokle je obrada stigla: (done_until, last_record) ili (None, None) prvi put."""
     row = db.execute("SELECT done_until, last_record FROM progress WHERE signal = ?",
-                     (SIGNAL,)).fetchone()
+                     (signal,)).fetchone()
     if not row:
         return None, None
     return ts(row[0]), (ts(row[1]) if row[1] else None)
 
 
-def save_progress(db, done_until, last_record):
+def save_progress(db, signal, done_until, last_record):
     db.execute("INSERT OR REPLACE INTO progress VALUES (?, ?, ?)",
-               (SIGNAL, iso(done_until), iso(last_record) if last_record else None))
+               (signal, iso(done_until), iso(last_record) if last_record else None))
 
 
 # ---------------- mjerenje opterecenja InfluxDB-a ----------------
@@ -157,7 +170,7 @@ def find_irregular(times, prev_last):
 
 
 def find_all(db, stats):
-    done_until, prev_last = load_progress(db)
+    done_until, prev_last = load_progress(db, SIGNAL)
     a = done_until or ts(START)
     stop = ts(STOP)
     while a < stop:
@@ -170,13 +183,13 @@ def find_all(db, stats):
             [(SIGNAL, iso(g1), iso(g2), ms) for g1, g2, ms in gaps])
         if times:
             prev_last = times[-1]
-        save_progress(db, b, prev_last)
+        save_progress(db, SIGNAL, b, prev_last)
         db.commit()
 
         stats["chunks"].append((time.perf_counter() - t0, a, len(times)))
         stats["records"] += len(times)
         stats["gaps"] += len(gaps)
-        print(f"\r[1/2] {iso(b)[:16]}  komada: {len(stats['chunks'])}  zapisa: {stats['records']}"
+        print(f"\r[1/3] {iso(b)[:16]}  komada: {len(stats['chunks'])}  zapisa: {stats['records']}"
               f"  rupa: {stats['gaps']}", end="", file=sys.stderr)
         a = b
         time.sleep(PAUSE_S)
@@ -233,7 +246,7 @@ def decide(ge, before, inside, after, inner_s, starts):
 def classify_all(db, stats):
     """Razvrstaj sve jos nerazvrstane rupe. Rupe blizu kraja obrade (bez 30 s 'poslije')
     ostaju nerazvrstane do sljedeceg pokretanja."""
-    done_until, _ = load_progress(db)
+    done_until, _ = load_progress(db, SIGNAL)
     if not done_until:
         return
     limit = iso(done_until - timedelta(seconds=REF_AROUND_S))
@@ -256,13 +269,71 @@ def classify_all(db, stats):
                        (klasa, inside, expected, SIGNAL, iso(ge)))
         db.commit()
         stats["classified"] += len(batch)
-        print(f"\r[2/2] razvrstano: {stats['classified']} / {len(gaps)}", end="", file=sys.stderr)
+        print(f"\r[2/3] razvrstano: {stats['classified']} / {len(gaps)}", end="", file=sys.stderr)
+    print(file=sys.stderr)
+
+
+# ---------------- 3. zaroni ----------------
+def depth_per_minute(a, b):
+    """Najveca dubina po minuti u [a, b). Vise serija -> za istu minutu uzmi najvecu."""
+    rows = query(f'''from(bucket: "{BUCKET}")
+  |> range(start: {iso(a)}, stop: {iso(b)})
+  |> filter(fn: (r) => r._measurement == "{DEPTH}" and r._field == "Value")
+  |> aggregateWindow(every: 1m, fn: max, createEmpty: false)
+  |> keep(columns: ["_time", "_value"])''')
+    mx = {}
+    for r in rows:
+        t, v = ts(r["_time"]), float(r["_value"])
+        mx[t] = max(mx.get(t, v), v)
+    return mx
+
+
+def save_dive(db, e, stats):
+    """Spremi zavrsenu epizodu ako traje barem DIVE_MIN_MIN minuta."""
+    e["min"] = int((e["end"] - e["start"]).total_seconds() // 60) + 1
+    if e["min"] < DIVE_MIN_MIN:
+        return
+    db.execute("INSERT OR REPLACE INTO dives VALUES (?, ?, ?, ?, ?)",
+               (iso(e["start"]), iso(e["end"]), e["min"], e["peak"], int(e["peak"] > DEEP_M)))
+    stats["dives"] += 1
+
+
+def find_dives(db, stats):
+    """Epizode kao episodes() u dubina_analiza.py, ali u komadima i inkrementalno.
+    Zaron koji je jos u tijeku na kraju obrade se ne sprema: progress se postavi na
+    njegov pocetak, pa ga sljedece pokretanje procita ispocetka."""
+    done_until, _ = load_progress(db, DEPTH)
+    a = done_until or ts(START)
+    stop = ts(STOP)
+    one = timedelta(minutes=1)
+    cur = None
+    while a < stop:
+        b = min(a + DIVE_CHUNK, stop)
+        mx = depth_per_minute(a, b)
+        for t in sorted(mx):
+            if mx[t] > DIVE_START_M:
+                if cur and t - cur["end"] <= one:
+                    cur["end"] = t
+                    cur["peak"] = max(cur["peak"], mx[t])
+                else:
+                    if cur:
+                        save_dive(db, cur, stats)
+                    cur = {"start": t, "end": t, "peak": mx[t]}
+            elif cur:
+                save_dive(db, cur, stats)
+                cur = None
+        # otvoreni zaron: nastavi od njegovog pocetka (aggregateWindow: _time = kraj minute)
+        save_progress(db, DEPTH, (cur["start"] - one) if cur else b, None)
+        db.commit()
+        print(f"\r[3/3] zaroni: {iso(b)[:10]}  pronadeno: {stats['dives']}", end="", file=sys.stderr)
+        a = b
+        time.sleep(PAUSE_S)
     print(file=sys.stderr)
 
 
 # ---------------- glavni program ----------------
 def run(db):
-    stats = {"chunks": [], "records": 0, "gaps": 0, "classified": 0}
+    stats = {"chunks": [], "records": 0, "gaps": 0, "classified": 0, "dives": 0}
     cpu = CpuSampler()
     cpu.start()
     t0 = time.perf_counter()
@@ -270,6 +341,8 @@ def run(db):
     t1 = time.perf_counter()
     classify_all(db, stats)
     t2 = time.perf_counter()
+    find_dives(db, stats)
+    t3 = time.perf_counter()
     cpu.stop_flag = True
 
     print(f"Signal: {SIGNAL}, referenca: {REFERENCE}, komad: {CHUNK}, prag: > {IRREGULAR_MS} ms")
@@ -281,6 +354,8 @@ def run(db):
     else:
         print("Pronalazenje: nema novih podataka.")
     print(f"Razvrstavanje: {t2 - t1:.1f} s, razvrstano rupa: {stats['classified']}")
+    print(f"Zaroni: {t3 - t2:.1f} s, novih zarona: {stats['dives']} "
+          f"(prag {DIVE_START_M} m, najmanje {DIVE_MIN_MIN} min, duboki > {DEEP_M} m)")
     if cpu.samples:
         print(f"CPU InfluxDB-a: prosjek {statistics.mean(cpu.samples):.0f} %, najvise {max(cpu.samples):.0f} % "
               f"(100 % = jedna jezgra)")
@@ -291,10 +366,13 @@ def run(db):
                                               GROUP BY klasa ORDER BY COUNT(*) DESC""", (SIGNAL,)):
         print(f"  {klasa:<15} {n_2s:>6} / {n_all}")
 
+    n, n_deep = db.execute("SELECT COUNT(*), COALESCE(SUM(duboki), 0) FROM dives").fetchone()
+    print(f"\nSvi zaroni u bazi: {n}, od toga dubokih: {n_deep}")
+
 
 if __name__ == "__main__":
     if "--chunk" in sys.argv:
-        CHUNK = config.parse_duration(sys.argv[sys.argv.index("--chunk") + 1])
+        CHUNK = parse_chunk(sys.argv[sys.argv.index("--chunk") + 1])
     db = open_db(reset="--reset" in sys.argv)
     try:
         run(db)

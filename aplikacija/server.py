@@ -127,11 +127,16 @@ def status():
     counts = [dict(r) for r in con.execute(
         """SELECT klasa, COUNT(*) AS count, SUM(gap_ms) AS total_ms FROM gaps
            WHERE signal = ? GROUP BY klasa""", (pozadina.SIGNAL,))]
+    n_dives, n_deep = con.execute(
+        "SELECT COUNT(*), COALESCE(SUM(duboki), 0) FROM dives").fetchone()
     con.close()
     return jsonify({
         "running": running,
-        "progress": progress,                     # pronalazenje, po signalu
+        "gap_signal": pozadina.SIGNAL,            # koji redak u progress je za rupe
+        "depth_signal": pozadina.DEPTH,           # ... a koji za zarone
+        "progress": progress,                     # dokle je stigla obrada, po signalu
         "counts": counts,                         # broj rupa po klasi (klasa null = nerazvrstano)
+        "dives": {"total": n_dives, "deep": n_deep},
     })
 
 

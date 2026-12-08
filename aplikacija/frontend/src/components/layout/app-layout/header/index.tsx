@@ -1,6 +1,4 @@
-import NotificationDropdown from "@/components/shared/header/notification-dropdown";
 import ThemeToggleButton from "@/components/shared/header/theme-toggler";
-import UserDropdown from "@/components/shared/header/user-dropdown";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
@@ -122,11 +120,7 @@ export default function AppHeader() {
         >
           <div className="flex items-center gap-2 2xsm:gap-3">
             <ThemeToggleButton />
-
-            <NotificationDropdown />
           </div>
-
-          <UserDropdown />
         </div>
       </div>
     </header>

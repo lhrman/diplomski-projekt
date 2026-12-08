@@ -1,36 +1,23 @@
 import {
   BoxIcon,
-  CalendarIcon,
+  DatabaseIcon,
   LayoutGridIcon,
-  ListIcon,
   PageIcon,
   PieChartIcon,
-  PluginIcon,
   TableIcon,
-  UserCircleIcon,
 } from "@/icons";
 import type { NavItem } from "./types";
 
 export const navItems: NavItem[] = [
   {
+    icon: <DatabaseIcon className="size-6" />,
+    key: "overview",
+    path: "/",
+  },
+  {
     icon: <LayoutGridIcon className="size-6" />,
     key: "dashboard",
-    subItems: [{ key: "ecommerceHome", path: "/" }],
-  },
-  {
-    icon: <CalendarIcon className="size-6" />,
-    key: "calendar",
-    path: "/calendar",
-  },
-  {
-    icon: <UserCircleIcon className="size-6" />,
-    key: "userProfile",
-    path: "/profile",
-  },
-  {
-    key: "forms",
-    icon: <ListIcon className="size-6" />,
-    subItems: [{ key: "formElements", path: "/form-elements", pro: false }],
+    subItems: [{ key: "ecommerceHome", path: "/ecommerce" }],
   },
   {
     key: "tables",
@@ -60,20 +47,10 @@ export const othersItems: NavItem[] = [
     icon: <BoxIcon className="size-6" />,
     key: "uiElements",
     subItems: [
-      { key: "alerts", path: "/alerts" },
-      { key: "avatar", path: "/avatars" },
       { key: "badge", path: "/badge" },
       { key: "buttons", path: "/buttons" },
       { key: "images", path: "/images" },
       { key: "videos", path: "/videos" },
-    ],
-  },
-  {
-    icon: <PluginIcon className="size-6" />,
-    key: "authentication",
-    subItems: [
-      { key: "signIn", path: "/signin", pro: false },
-      { key: "signUp", path: "/signup", pro: false },
     ],
   },
 ];

@@ -55,13 +55,17 @@ id = "nejasno"
 naziv = "Nejasno"
 opis = "Referenca ima zapisa, ali manje od pola ocekivanog."
 
-# ---------------- zaroni (jos nije implementirano) ----------------
+# ---------------- dubinski zaroni ----------------
 [zaroni]
-depth_threshold_m = 100           # dublje = operativni zaron, plice = test
-min_duration_s = 60               # krace = lazni dogadaj (greska senzora)
+depth = "ROV Depth"               # signal dubine
+dive_start_m = 10.0               # zaron: max u minuti > ovoga
+dive_min_min = 2                  # najkrace trajanje zarona (min)
+deep_m = 100.0                    # duboki zaron: vrh > ovoga
+dive_chunk = "1d"                 # komad za dubinu (upit je lagan: 1 tocka/min)
 
 # ---------------- sucelje ----------------
 [sucelje]
 timezone = "Europe/Zagreb"
 detail_padding_s = 300            # detaljni graf: sekundi prije/poslije rupe
 detail_max_window_s = 7200        # najveci prozor za detaljni upit u Influx
+

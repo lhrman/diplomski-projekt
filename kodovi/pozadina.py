@@ -1,36 +1,45 @@
 #!/usr/bin/env python3
-"""Pozadinska analiza svih zapisa (zapis po zapis). Samo cita iz InfluxDB-a.
+import csv
+import io
+import statistics
+import subprocess
+import sqlite3
+import threading
+import time
+import sys
+from datetime import datetime, timedelta, timezone
 
-Za SIGNAL racuna razmak izmedu SVAKA DVA uzastopna zapisa, u komadima (CHUNK)
-s pauzom, i sve nepravilne razmake (> IRREGULAR_MS) sprema u SQLite (analiza.db).
-Kad se ponovno pokrene, nastavlja od zadnjeg obradenog komada (inkrementalno).
-Usput mjeri trajanje komada i opterecenje InfluxDB-a (CPU kontejnera).
-
-Pokretanje:
+"""Pokretanje:
   python3 pozadina.py                    nastavi gdje je stalo
   python3 pozadina.py --reset            obrisi rezultate i kreni ispocetka
   python3 pozadina.py --reset --chunk 6h velicina komada: npr. 1h, 6h, 1d
 """
-import csv
-import io
-import sqlite3
-import statistics
-import subprocess
-import sys
-import threading
-import time
-from datetime import datetime, timedelta, timezone
+
 
 # ---------------- postavke ----------------
 CONTAINER = "influxdb"
 BUCKET = "ROVD_2026_LOCAL"
 SIGNAL = "Thruster Enabled"
+REFERENCE = "KeepAlive Flag"         # signal s drugog uredaja (PDU PLC, povrsina)
 START = "2026-04-01T00:00:00Z"       # odakle krece prva obrada
 STOP = "2026-07-11T00:00:00Z"        # do kuda (kasnije: "sada")
 CHUNK = timedelta(hours=1)           # velicina komada (moze i --chunk 6h)
-PAUSE_S = 0.2                        # pauza izmedu komada
+PAUSE_S = 0.2                        # pauza izmedu upita (manje opterecenje InfluxDB-a)
 IRREGULAR_MS = 300                   # razmak veci od ovoga se sprema
 DB_FILE = "analiza.db"
+
+# razvrstavanje
+REF_AROUND_S = 30                    # referenca mora raditi ovoliko prije i poslije rupe
+START_TOL_S = 2.0                    # "zavrsava pokretanjem aplikacije" unutar ove tolerancije
+REF_OK_FRACTION = 0.5                # referenca ima >= 50 % ocekivanih zapisa -> radila je
+CLASSIFY_BATCH = 50                  # rupa po jednom upitu za razvrstavanje
+
+#dubinski zaroni
+DEPTH = "ROV Depth"
+DIVE_START_M = 10.0                  # zaron: max u minuti > ovoga
+DIVE_MIN_MIN = 2                     # najkrace trajanje zarona (min)
+DEEP_M = 100.0                       # duboki zaron: vrh > ovoga
+DIVE_CHUNK = timedelta(days=1)       # komad za dubinu (upit je lagan: 1 tocka/min)
 
 
 # ---------------- pomocne funkcije ----------------
@@ -65,30 +74,38 @@ def parse_chunk(arg):
 
 
 def open_db(reset=False):
+    """gaps      - pronadeni nepravilni razmaci (+ klasa nakon razvrstavanja)
+       progress  - do kojeg trenutka je signal obraden + zadnji zapis (za rub komada)"""
     db = sqlite3.connect(DB_FILE)
     if reset:
         db.execute("DROP TABLE IF EXISTS gaps")
         db.execute("DROP TABLE IF EXISTS progress")
+        db.execute("DROP TABLE IF EXISTS dives")
     db.execute("""CREATE TABLE IF NOT EXISTS gaps (
         signal TEXT, start_utc TEXT, end_utc TEXT, gap_ms INTEGER,
+        klasa TEXT, ref_zapisa INTEGER, ref_ocekivano INTEGER,
         PRIMARY KEY (signal, end_utc))""")
     db.execute("""CREATE TABLE IF NOT EXISTS progress (
         signal TEXT PRIMARY KEY, done_until TEXT, last_record TEXT)""")
+    db.execute("""CREATE TABLE IF NOT EXISTS dives (
+        start_utc TEXT PRIMARY KEY, end_utc TEXT, trajanje_min INTEGER,
+        vrh_m REAL, duboki INTEGER)""")
     db.commit()
+         
     return db
 
-
-def load_progress(db):
+def load_progress(db, signal):
+    """Dokle je obrada stigla: (done_until, last_record) ili (None, None) prvi put."""
     row = db.execute("SELECT done_until, last_record FROM progress WHERE signal = ?",
-                     (SIGNAL,)).fetchone()
+                     (signal,)).fetchone()
     if not row:
         return None, None
     return ts(row[0]), (ts(row[1]) if row[1] else None)
 
 
-def save_progress(db, done_until, last_record):
+def save_progress(db, signal, done_until, last_record):
     db.execute("INSERT OR REPLACE INTO progress VALUES (?, ?, ?)",
-               (SIGNAL, iso(done_until), iso(last_record) if last_record else None))
+               (signal, iso(done_until), iso(last_record) if last_record else None))
 
 
 # ---------------- mjerenje opterecenja InfluxDB-a ----------------
@@ -108,7 +125,7 @@ class CpuSampler(threading.Thread):
                 pass
 
 
-# ---------------- 1. upit za jedan komad ----------------
+# ---------------- 1. pronalazenje ----------------
 def chunk_query(a, b):
     """Samo vremena zapisa signala u [a, b), sve serije zajedno, poredano po vremenu."""
     return f'''from(bucket: "{BUCKET}")
@@ -119,7 +136,6 @@ def chunk_query(a, b):
   |> sort(columns: ["_time"])'''
 
 
-# ---------------- 2. razmaci unutar komada ----------------
 def find_irregular(times, prev_last):
     """Razmaci > IRREGULAR_MS izmedu uzastopnih zapisa.
     prev_last (zadnji zapis prethodnog komada) se stavlja ispred, da se uhvati rupa na rubu."""
@@ -133,73 +149,139 @@ def find_irregular(times, prev_last):
     return out
 
 
-# ---------------- 3. glavna petlja ----------------
-def run(db):
-    done_until, prev_last = load_progress(db)
+def find_all(db, stats):
+    done_until, prev_last = load_progress(db, SIGNAL)
     a = done_until or ts(START)
     stop = ts(STOP)
-    if a >= stop:
-        print("Sve je vec obradeno.")
-        return
-
-    cpu = CpuSampler()
-    cpu.start()
-    chunk_times, n_records, n_gaps = [], 0, 0
-    t_total = time.perf_counter()
-
     while a < stop:
         b = min(a + CHUNK, stop)
         t0 = time.perf_counter()
         times = [ts(r["_time"]) for r in query(chunk_query(a, b))]
-        t_query = time.perf_counter() - t0
-
         gaps = find_irregular(times, prev_last)
-        db.executemany("INSERT OR IGNORE INTO gaps VALUES (?, ?, ?, ?)",
-                       [(SIGNAL, iso(g1), iso(g2), ms) for g1, g2, ms in gaps])
+        db.executemany(
+            "INSERT OR IGNORE INTO gaps (signal, start_utc, end_utc, gap_ms) VALUES (?, ?, ?, ?)",
+            [(SIGNAL, iso(g1), iso(g2), ms) for g1, g2, ms in gaps])
         if times:
             prev_last = times[-1]
-        save_progress(db, b, prev_last)
+        save_progress(db, SIGNAL, b, prev_last)
         db.commit()
 
-        chunk_times.append((time.perf_counter() - t0, t_query, a, len(times)))
-        n_records += len(times)
-        n_gaps += len(gaps)
-        print(f"\r{iso(b)[:16]}  komada: {len(chunk_times)}  zapisa: {n_records}  razmaka: {n_gaps}",
-              end="", file=sys.stderr)
+        stats["chunks"].append((time.perf_counter() - t0, a, len(times)))
+        stats["records"] += len(times)
+        stats["gaps"] += len(gaps)
+        print(f"\r[1/2] {iso(b)[:16]}  komada: {len(stats['chunks'])}  zapisa: {stats['records']}"
+              f"  rupa: {stats['gaps']}", end="", file=sys.stderr)
         a = b
         time.sleep(PAUSE_S)
-
-    total = time.perf_counter() - t_total
-    cpu.stop_flag = True
     print(file=sys.stderr)
 
-    durs = [c[0] for c in chunk_times]
-    slow = max(chunk_times, key=lambda c: c[0])
-    work = sum(durs)
-    print(f"Signal: {SIGNAL}, velicina komada: {CHUNK}, prag: > {IRREGULAR_MS} ms")
-    print(f"Obradeno: {chunk_times[0][2]:%Y-%m-%d %H:%M} - {stop:%Y-%m-%d %H:%M} UTC")
-    print(f"Komada: {len(chunk_times)}, zapisa: {n_records:,}, novih nepravilnih razmaka: {n_gaps}")
-    print(f"Ukupno vrijeme: {total:.1f} s (od toga pauze {len(chunk_times) * PAUSE_S:.1f} s)")
-    print(f"Komad: prosjek {statistics.mean(durs):.2f} s, medijan {statistics.median(durs):.2f} s, "
-          f"najsporiji {slow[0]:.2f} s ({slow[2]:%Y-%m-%d %H:%M}, {slow[3]} zapisa)")
-    if work:
-        print(f"Brzina: {n_records / work:,.0f} zapisa/s (bez pauza)")
-        data_span = (stop - chunk_times[0][2]).total_seconds()
-        print(f"Omjer: {data_span / work:,.0f} s podataka obradeno u 1 s rada")
+
+# ---------------- 2. razvrstavanje ----------------
+def app_starts(a, b):
+    rows = query(f'''from(bucket: "{BUCKET}")
+  |> range(start: {iso(a)}, stop: {iso(b)})
+  |> filter(fn: (r) => r._measurement == "Management" and r._field == "UserField1")
+  |> keep(columns: ["_time"])
+  |> group()
+  |> unique(column: "_time")''')
+    return sorted(ts(r["_time"]) for r in rows)
+
+
+def ref_counts(batch):
+    """Za svaku rupu broj zapisa reference: 30 s prije, unutar (bez rubova) i 30 s poslije.
+    Sve rupe iz paketa u jednom upitu (union)."""
+    d = timedelta(seconds=REF_AROUND_S)
+    subs, inner = [], {}
+    for i, (gs, ge) in enumerate(batch):
+        edge = timedelta(seconds=min(0.5, (ge - gs).total_seconds() * 0.2))   # rubovi rupe se ne broje
+        parts = {"prije": (gs - d, gs), "unutar": (gs + edge, ge - edge), "poslije": (ge, ge + d)}
+        inner[i] = (ge - gs - 2 * edge).total_seconds()
+        for part, (x, y) in parts.items():
+            subs.append(f'''from(bucket: "{BUCKET}") |> range(start: {iso(x)}, stop: {iso(y)})
+    |> filter(fn: (r) => r._measurement == "{REFERENCE}" and r._field == "Value")
+    |> count() |> group() |> sum() |> set(key: "id", value: "{i}:{part}")''')
+    src = subs[0] if len(subs) == 1 else "union(tables: [\n  " + ",\n  ".join(subs) + "\n])"
+    counts = {(i, p): 0 for i in range(len(batch)) for p in ("prije", "unutar", "poslije")}
+    for r in query(src + '\n  |> keep(columns: ["id", "_value"])'):
+        i, p = r["id"].split(":")
+        counts[(int(i), p)] += int(r["_value"])
+    time.sleep(PAUSE_S)
+    return counts, inner
+
+
+def decide(ge, before, inside, after, inner_s, starts):
+    """Klasa rupe iz brojeva reference i pokretanja aplikacije."""
+    if any(abs((s - ge).total_seconds()) <= START_TOL_S for s in starts):
+        return "app_start", None
+    if before == 0 or after == 0:
+        return "nema_reference", None
+    expected = inner_s * before / REF_AROUND_S           # tempo reference iz 30 s prije rupe
+    if inside == 0:
+        return "logger_stop", round(expected)
+    if inside >= REF_OK_FRACTION * expected:
+        return "console_break", round(expected)
+    return "nejasno", round(expected)
+
+
+def classify_all(db, stats):
+    """Razvrstaj sve jos nerazvrstane rupe. Rupe blizu kraja obrade (bez 30 s 'poslije')
+    ostaju nerazvrstane do sljedeceg pokretanja."""
+    done_until, _ = load_progress(db, SIGNAL)
+    if not done_until:
+        return
+    limit = iso(done_until - timedelta(seconds=REF_AROUND_S))
+    rows = db.execute("""SELECT start_utc, end_utc FROM gaps
+                         WHERE signal = ? AND klasa IS NULL AND end_utc <= ?
+                         ORDER BY end_utc""", (SIGNAL, limit)).fetchall()
+    if not rows:
+        return
+    gaps = [(ts(s), ts(e)) for s, e in rows]
+    starts = app_starts(gaps[0][1] - timedelta(seconds=START_TOL_S),
+                        gaps[-1][1] + timedelta(seconds=START_TOL_S + 1))
+    for k in range(0, len(gaps), CLASSIFY_BATCH):
+        batch = gaps[k:k + CLASSIFY_BATCH]
+        counts, inner = ref_counts(batch)
+        for i, (gs, ge) in enumerate(batch):
+            before, inside, after = counts[(i, "prije")], counts[(i, "unutar")], counts[(i, "poslije")]
+            klasa, expected = decide(ge, before, inside, after, inner[i], starts)
+            db.execute("""UPDATE gaps SET klasa = ?, ref_zapisa = ?, ref_ocekivano = ?
+                          WHERE signal = ? AND end_utc = ?""",
+                       (klasa, inside, expected, SIGNAL, iso(ge)))
+        db.commit()
+        stats["classified"] += len(batch)
+        print(f"\r[2/2] razvrstano: {stats['classified']} / {len(gaps)}", end="", file=sys.stderr)
+    print(file=sys.stderr)
+
+# ---------------- glavni program ----------------
+def run(db):
+    stats = {"chunks": [], "records": 0, "gaps": 0, "classified": 0}
+    cpu = CpuSampler()
+    cpu.start()
+    t0 = time.perf_counter()
+    find_all(db, stats)
+    t1 = time.perf_counter()
+    classify_all(db, stats)
+    t2 = time.perf_counter()
+    cpu.stop_flag = True
+
+    print(f"Signal: {SIGNAL}, referenca: {REFERENCE}, komad: {CHUNK}, prag: > {IRREGULAR_MS} ms")
+    if stats["chunks"]:
+        durs = [c[0] for c in stats["chunks"]]
+        print(f"Pronalazenje: {t1 - t0:.1f} s, komada: {len(durs)}, zapisa: {stats['records']:,}, "
+              f"novih rupa: {stats['gaps']} (komad: medijan {statistics.median(durs):.2f} s, "
+              f"najsporiji {max(durs):.2f} s)")
+    else:
+        print("Pronalazenje: nema novih podataka.")
+    print(f"Razvrstavanje: {t2 - t1:.1f} s, razvrstano rupa: {stats['classified']}")
     if cpu.samples:
-        print(f"CPU InfluxDB-a za vrijeme obrade: prosjek {statistics.mean(cpu.samples):.0f} %, "
-              f"najvise {max(cpu.samples):.0f} % ({len(cpu.samples)} ocitanja; 100 % = jedna jezgra)")
+        print(f"CPU InfluxDB-a: prosjek {statistics.mean(cpu.samples):.0f} %, najvise {max(cpu.samples):.0f} % "
+              f"(100 % = jedna jezgra)")
 
-    # 4. provjera: rupe > 2 s, usporedi s rupe_v2.csv (408)
-    n2 = db.execute("SELECT COUNT(*) FROM gaps WHERE signal = ? AND gap_ms > 2000", (SIGNAL,)).fetchone()[0]
-    print(f"\nProvjera: razmaka > 2 s u bazi rezultata: {n2} (grubo pa fino: 408 za cijelu povijest)")
-    print("Raspodjela svih spremljenih razmaka:")
-    for lo, hi in [(300, 500), (500, 1000), (1000, 2000), (2000, 10000), (10000, 10**12)]:
-        c = db.execute("SELECT COUNT(*) FROM gaps WHERE signal = ? AND gap_ms > ? AND gap_ms <= ?",
-                       (SIGNAL, lo, hi)).fetchone()[0]
-        label = f"{lo / 1000:g}-{hi / 1000:g} s" if hi < 10**12 else f"> {lo / 1000:g} s"
-        print(f"  {label:<12} {c}")
-
+    print("\nSve rupe u bazi po klasi (> 2 s / sve):")
+    for klasa, n_all, n_2s in db.execute("""SELECT COALESCE(klasa, 'nerazvrstano'), COUNT(*),
+                                              SUM(gap_ms > 2000) FROM gaps WHERE signal = ?
+                                              GROUP BY klasa ORDER BY COUNT(*) DESC""", (SIGNAL,)):
+        print(f"  {klasa:<15} {n_2s:>6} / {n_all}")
 
 if __name__ == "__main__":
     if "--chunk" in sys.argv:

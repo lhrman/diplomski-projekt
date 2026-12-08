@@ -16,3 +16,6 @@ influxdb/
 !.vscode/extensions.json
 .idea/
 .DS_Store
+
+# Playwright (screenshotovi pri testiranju)
+.playwright-mcp/
