@@ -1,10 +1,12 @@
 import {
+  AlertIcon,
   BoxIcon,
   DatabaseIcon,
   LayoutGridIcon,
   PageIcon,
   PieChartIcon,
   TableIcon,
+  TargetIcon,
 } from "@/icons";
 import type { NavItem } from "./types";
 
@@ -13,6 +15,27 @@ export const navItems: NavItem[] = [
     icon: <DatabaseIcon className="size-6" />,
     key: "overview",
     path: "/",
+  },
+  {
+    icon: <AlertIcon className="size-6" />,
+    key: "consoleBreaks",
+    path: "/console-breaks",
+  },
+  {
+    icon: <TargetIcon className="size-6" />,
+    key: "deepDives",
+    path: "/deep-dives",
+  },
+
+   {
+    icon: <TargetIcon className="size-6" />,
+    key: "pidParametars",
+    path: "/pid-parametars",
+  },
+   {
+    icon: <TargetIcon className="size-6" />,
+    key: "autoModes",
+    path: "/auto-modes",
   },
   {
     icon: <LayoutGridIcon className="size-6" />,

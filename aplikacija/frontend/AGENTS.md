@@ -1,7 +1,3 @@
-# AGENTS.md — TailAdmin React
-
-React 19 admin dashboard template: Vite 8 · TypeScript ~6 · Tailwind CSS v4 · React Router 8 · Base UI · react-i18next. Client-only SPA with no backend, auth, or global store.
-
 ## Commands
 
 | Command            | Purpose                                |

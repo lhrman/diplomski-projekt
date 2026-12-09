@@ -130,12 +130,11 @@
       "variants03": "Variants 03",
       "variants04": "Variants 04",
       "variants05": "Variants 05",
-      "overview": "Overview"
-    },
-    "widget": {
-      "title": "#1 Tailwind CSS Dashboard",
-      "description": "Leading Tailwind CSS Admin Template with 500+ UI Component and Pages.",
-      "purchasePlan": "Purchase Plan"
+      "overview": "Overview",
+      "consoleBreaks": "Prekidi konzole",
+      "deepDives": "Duboki zaroni",
+      "pidParametars": "PID parametri",
+      "autoModes": "Auto modovi"
     }
   },
   "header": {
@@ -1093,6 +1092,75 @@
         "total": "Svi zaroni",
         "deep": "Duboki zaroni"
       }
+    },
+    "unavailable": "Podaci nedostupni – izračun u tijeku",
+    "consoleBreaks": {
+      "metaTitle": "Prekidi konzole | ROVD analiza",
+      "metaDescription": "Prekidi komunikacije s konzolom otkriveni iz rupa u signalu Thruster Enabled.",
+      "title": "Prekidi konzole",
+      "subtitle": "Rupe u signalu {signal} razvrstane kao prekid konzole.",
+      "cards": {
+        "total": "Ukupno prekida",
+        "totalHint": "od {count} svih rupa",
+        "duration": "Ukupno trajanje",
+        "durationHint": "najdulji {max}, prosjek {avg}",
+        "month": "Ovaj mjesec ({month})",
+        "monthHint": "prethodni ({month}): {count}",
+        "noMonth": "nema podataka",
+        "bins": "Raspodjela prekida konzole po trajanju",
+        "byClass": "Broj rupa po klasi"
+      },
+      "monthly": {
+        "title": "Rupe po mjesecima",
+        "subtitle": "Broj rupa po klasi u svakom mjesecu"
+      },
+      "timeline": {
+        "title": "Vremenska crta prekida",
+        "subtitle": "Trajanje (log skala). Označite raspon za zoom, kliknite točku za detalje.",
+        "duration": "Trajanje (s)",
+        "truncated": "Prikazano prvih {shown} od {total}."
+      },
+      "detail": {
+        "title": "Detalji rupe",
+        "subtitle": "Zapisa u sekundi, {padding} s prije i poslije rupe",
+        "close": "Zatvori",
+        "loading": "Učitavanje…",
+        "gap": "Rupa"
+      },
+      "table": {
+        "title": "Popis rupa",
+        "from": "Od",
+        "to": "Do",
+        "minS": "Min. trajanje (s)",
+        "klasa": "Klasa",
+        "all": "sve",
+        "start": "Početak",
+        "end": "Kraj",
+        "duration": "Trajanje",
+        "ref": "KeepAlive u rupi (stvarno / očekivano)",
+        "empty": "Nema rupa za odabrane filtere.",
+        "range": "{from}–{to} od {total}",
+        "prev": "Prethodna",
+        "next": "Sljedeća"
+      }
+    },
+    "deepDives": {
+      "metaTitle": "Duboki zaroni | ROVD analiza",
+      "title": "Duboki zaroni",
+      "subtitle": "Zaroni dublji od zadane granice iz config.toml.",
+      "empty": "Stranica je u izradi."
+    },
+    "pidParametars": {
+      "metaTitle": "PID parametri | ROVD analiza",
+      "title": "PID parametri",
+      "subtitle": "PID Parametri.",
+      "empty": "Stranica je u izradi."
+    },
+    "autoModes": {
+      "metaTitle": "Auto Heading / Depth / Altitude | ROVD analiza",
+      "title": "Auto Heading / Depth / Altitude",
+      "subtitle": "Parametri automatskog usmjeravanja, dubine i visine.",
+      "empty": "Stranica je u izradi."
     }
   }
 }

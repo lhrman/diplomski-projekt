@@ -66,6 +66,7 @@ dive_chunk = "1d"                 # komad za dubinu (upit je lagan: 1 tocka/min)
 # ---------------- sucelje ----------------
 [sucelje]
 timezone = "Europe/Zagreb"
-detail_padding_s = 300            # detaljni graf: sekundi prije/poslije rupe
+detail_padding_s = 60             # detaljni graf: sekundi prije/poslije rupe
 detail_max_window_s = 7200        # najveci prozor za detaljni upit u Influx
+duration_bins_s = [1, 2, 10]      # raspodjela po trajanju: < 1 s, 1-2 s, 2-10 s, > 10 s
 

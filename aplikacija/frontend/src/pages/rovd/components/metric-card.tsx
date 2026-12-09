@@ -1,5 +1,3 @@
-// Kopija kartice iz TailAdmin dashboarda (ecommerce/metrics/metric-card.tsx),
-// prilagodena: umjesto postotka promjene prikazuje kratki opis ispod vrijednosti.
 import { cn } from "@/utils";
 import React from "react";
 
@@ -9,6 +7,8 @@ export interface MetricCardProps {
   value: string | number;
   hint?: string;
   tooltip?: string;
+  /** npr. strelica s postotkom promjene, desno od vrijednosti */
+  badge?: React.ReactNode;
   className?: string;
 }
 
@@ -18,6 +18,7 @@ export default function MetricCard({
   value,
   hint,
   tooltip,
+  badge,
   className,
 }: MetricCardProps) {
   return (
@@ -36,9 +37,12 @@ export default function MetricCard({
         <span className="text-sm text-gray-500 dark:text-gray-400">
           {title}
         </span>
-        <h4 className="mt-2 text-title-sm font-bold text-gray-800 tabular-nums dark:text-white/90">
-          {value}
-        </h4>
+        <div className="mt-2 flex items-center gap-2">
+          <h4 className="text-title-sm font-bold text-gray-800 tabular-nums dark:text-white/90">
+            {value}
+          </h4>
+          {badge}
+        </div>
         {hint && (
           <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
             {hint}

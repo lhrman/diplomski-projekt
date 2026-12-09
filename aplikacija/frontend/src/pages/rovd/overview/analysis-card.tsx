@@ -65,12 +65,13 @@ export default function AnalysisCard({
 
   // razvrstavanje: udio rupa koje vec imaju klasu
   const total = status?.counts.reduce((s, c) => s + c.count, 0) ?? 0;
-  const unclassified =
-    status?.counts.find((c) => c.klasa === null)?.count ?? 0;
+  const unclassified = status?.counts.find((c) => c.klasa === null)?.count ?? 0;
   const classifiedPct = total ? (100 * (total - unclassified)) / total : 0;
 
   const processed = (p?: { done_until: string }) =>
-    p ? t("processedUntil", { date: formatDateTime(p.done_until) }) : t("notStarted");
+    p
+      ? t("processedUntil", { date: formatDateTime(p.done_until) })
+      : t("notStarted");
 
   return (
     <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 dark:border-gray-800 dark:bg-white/3">

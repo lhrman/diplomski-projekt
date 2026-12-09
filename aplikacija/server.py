@@ -8,10 +8,12 @@ Endpointi:
   GET  /api/gaps            tablica rupa s filterima, sortiranjem i paginacijom
   GET  /api/gaps/summary    broj i trajanje rupa po danu ili mjesecu (za grafove)
   GET  /api/gaps/compare    zadnji mjesec s podacima u odnosu na mjesec prije
-  GET  /api/detail          broj zapisa u sekundi oko jedne rupe (iz InfluxDB-a)
+  GET  /api/summary         kartice, broj po klasama, raspodjela po trajanju, broj po mjesecima
+  GET  /api/data            broj zapisa u sekundi oko jedne rupe (iz InfluxDB-a);
+                            /api/detail je isti endpoint pod starim imenom
 
 Zajednicki filteri za /api/gaps*: signal, klasa (vise odvojeno zarezom; "none" = nerazvrstane),
-od, do (ISO vrijeme, UTC; filtrira po pocetku rupe), min_ms, max_ms.
+od, do (ISO vrijeme, UTC; filtrira po pocetku rupe), min_ms, max_ms, min_s (sekunde).
 """
 import sqlite3
 import subprocess
@@ -66,6 +68,19 @@ def arg_int(name, default=None, lo=None, hi=None):
     return v
 
 
+def arg_float(name, default=None, lo=None):
+    v = request.args.get(name)
+    if v in (None, ""):
+        return default
+    try:
+        v = float(v)
+    except ValueError:
+        raise BadRequest(f"'{name}' mora biti broj")
+    if lo is not None and v < lo:
+        raise BadRequest(f"'{name}' mora biti >= {lo}")
+    return v
+
+
 def arg_time(name):
     v = request.args.get(name)
     if v in (None, ""):
@@ -98,6 +113,9 @@ def gap_filter():
         where.append("start_utc < ?")
         params.append(iso(do))
     min_ms, max_ms = arg_int("min_ms", lo=0), arg_int("max_ms", lo=0)
+    min_s = arg_float("min_s", lo=0)               # isto kao min_ms, ali u sekundama
+    if min_s is not None:
+        min_ms = max(min_ms or 0, int(round(min_s * 1000)))
     if min_ms is not None:
         where.append("gap_ms >= ?")
         params.append(min_ms)
@@ -229,6 +247,73 @@ def gaps_compare():
     return jsonify({"current": cur, "previous": prv, "change_percent": change})
 
 
+def previous_month(month):
+    y, m = map(int, month.split("-"))
+    return f"{y - 1}-12" if m == 1 else f"{y}-{m - 1:02d}"
+
+
+@app.get("/api/summary")
+def summary():
+    """Sve za kartice i mjesecni graf jedne stranice analize.
+    focus (zadano console_break) je klasa za koju se racunaju kartice;
+    broj po klasama i po mjesecima ukljucuje sve klase."""
+    signal = request.args.get("signal", pozadina.SIGNAL)
+    focus = request.args.get("klasa", "console_break")
+    con = connect()
+
+    by_class = [dict(r) for r in con.execute(
+        """SELECT klasa, COUNT(*) AS count, COALESCE(SUM(gap_ms), 0) AS total_ms
+           FROM gaps WHERE signal = ? GROUP BY klasa ORDER BY count DESC""", (signal,))]
+    total_gaps = sum(c["count"] for c in by_class)
+
+    count, total_ms, max_ms, avg_ms = con.execute(
+        """SELECT COUNT(*), COALESCE(SUM(gap_ms), 0), MAX(gap_ms), AVG(gap_ms)
+           FROM gaps WHERE signal = ? AND klasa = ?""", (signal, focus)).fetchone()
+
+    # raspodjela po trajanju; granice su u config.toml ([sucelje] duration_bins_s)
+    edges = [int(s * 1000) for s in CFG["sucelje"]["duration_bins_s"]]
+    bounds = [0] + edges + [None]
+    bins = []
+    for lo, hi in zip(bounds, bounds[1:]):
+        q = "SELECT COUNT(*) FROM gaps WHERE signal = ? AND klasa = ? AND gap_ms >= ?"
+        p = [signal, focus, lo]
+        if hi is not None:
+            q += " AND gap_ms < ?"
+            p.append(hi)
+        bins.append({"min_ms": lo, "max_ms": hi, "count": con.execute(q, p).fetchone()[0]})
+
+    # ovaj mjesec (zadnji s podacima) u odnosu na prosli
+    where, params = "signal = ? AND klasa = ?", [signal, focus]
+    last = con.execute(f"SELECT MAX(substr(start_utc, 1, 7)) FROM gaps WHERE {where}",
+                       params).fetchone()[0]
+    compare = None
+    if last:
+        cur = month_stats(con, where, params, last)
+        prv = month_stats(con, where, params, previous_month(last))
+        change = (round(100 * (cur["count"] - prv["count"]) / prv["count"], 1)
+                  if prv["count"] else None)
+        compare = {"current": cur, "previous": prv, "change_percent": change}
+
+    monthly = [dict(r) for r in con.execute(
+        """SELECT substr(start_utc, 1, 7) AS month, klasa, COUNT(*) AS count
+           FROM gaps WHERE signal = ? GROUP BY month, klasa ORDER BY month""", (signal,))]
+    con.close()
+
+    return jsonify({
+        "signal": signal,
+        "focus": focus,
+        "total_gaps": total_gaps,
+        "count": count,
+        "total_ms": total_ms,
+        "max_ms": max_ms,
+        "avg_ms": round(avg_ms) if avg_ms is not None else None,
+        "compare": compare,
+        "duration_bins": bins,
+        "by_class": by_class,
+        "monthly": monthly,
+    })
+
+
 def flux_str(s):
     """Siguran string literal za Flux (ime signala dolazi iz zahtjeva)."""
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
@@ -244,6 +329,7 @@ def per_second_counts(measurement, a, b):
     return [{"t": r["_time"], "n": int(r["_value"] or 0)} for r in rows]
 
 
+@app.get("/api/data")
 @app.get("/api/detail")
 def detail():
     """Broj zapisa u sekundi za signal i referencu oko rupe [start, end] +- padding."""
@@ -254,7 +340,7 @@ def detail():
     pad = timedelta(seconds=arg_int("pad_s", ui["detail_padding_s"], 0, ui["detail_max_window_s"]))
     a, b = start - pad, end + pad
     if (b - a).total_seconds() > ui["detail_max_window_s"]:
-        raise BadRequest(f"prozor je veci od {ui['detail_max_window_s']} s")
+        raise BadRequest(f"Rupa je preduga za detaljni prikaz (prozor veći od {ui['detail_max_window_s']} s).")
     signal = request.args.get("signal", pozadina.SIGNAL)
     reference = pozadina.REFERENCE
     return jsonify({

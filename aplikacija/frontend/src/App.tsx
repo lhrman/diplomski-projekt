@@ -1,6 +1,10 @@
 import AppLayout from "@/components/layout/app-layout";
 import EcommercePage from "@/pages/main/dashboard/ecommerce";
 import OverviewPage from "@/pages/rovd/overview";
+import ConsoleBreaksPage from "@/pages/rovd/console-breaks";
+import DeepDivesPage from "@/pages/rovd/deep-dives";
+import PIDParametars from "@/pages/rovd/pid-parametars";
+import AutoMode from "@/pages/rovd/auto-heading";
 import { BlankPage, Error404Page } from "@/pages/main/pages";
 import BasicTablesPage from "@/pages/main/tables/basic-tables";
 import BarChartPage from "@/pages/others/charts/bar-chart";
@@ -18,6 +22,10 @@ export default function App() {
       {/* Dashboard Layout */}
       <Route element={<AppLayout />}>
         <Route index element={<OverviewPage />} />
+        <Route path="/console-breaks" element={<ConsoleBreaksPage />} />
+        <Route path="/deep-dives" element={<DeepDivesPage />} />
+        <Route path="/auto-modes" element={<AutoMode />} />
+        <Route path="/pid-parametars" element={<PIDParametars />} />
         <Route path="/ecommerce" element={<EcommercePage />} />
 
         {/* Others Page */}

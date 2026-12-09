@@ -1,11 +1,6 @@
 import { PageMeta } from "@/components/shared/page-meta";
 import { useTranslations } from "@/i18n";
-import {
-  AlertIcon,
-  DatabaseIcon,
-  OctagonAlertIcon,
-  TimeIcon,
-} from "@/icons";
+import { AlertIcon, DatabaseIcon, OctagonAlertIcon, TimeIcon } from "@/icons";
 import { type ReactNode, useEffect, useState } from "react";
 import { formatDuration, getClasses, type GapClass } from "../api";
 import MetricCard from "../components/metric-card";
@@ -51,7 +46,7 @@ export default function OverviewPage() {
       </div>
 
       {error && (
-        <div className="mb-6 flex items-center gap-3 rounded-xl border border-error-500 bg-error-50 p-4 text-sm text-error-600 dark:border-error-500/30 dark:bg-error-500/15 dark:text-error-500">
+        <div className="border-error-500 bg-error-50 text-error-600 dark:border-error-500/30 dark:bg-error-500/15 dark:text-error-500 mb-6 flex items-center gap-3 rounded-xl border p-4 text-sm">
           <AlertIcon className="size-5 shrink-0" />
           {t("serverError")}
         </div>
