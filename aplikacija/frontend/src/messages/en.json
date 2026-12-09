@@ -1147,8 +1147,54 @@
     "deepDives": {
       "metaTitle": "Duboki zaroni | ROVD analiza",
       "title": "Duboki zaroni",
-      "subtitle": "Zaroni dublji od zadane granice iz config.toml.",
-      "empty": "Stranica je u izradi."
+      "subtitle": "Zaroni čija je najveća dubina veća od {deep} m.",
+      "cards": {
+        "count": "Duboki zaroni",
+        "countHint": "od {total} svih zarona",
+        "total": "Ukupno trajanje",
+        "longestHint": "najdulji {duration}, {date}",
+        "avg": "Prosječno trajanje",
+        "avgHint": "po dubokom zaronu",
+        "deepest": "Najveća dubina",
+        "deepestHint": "{date}",
+        "open": "Klikni za graf"
+      },
+      "monthly": {
+        "title": "Duboki zaroni po mjesecima",
+        "subtitle": "Broj dubokih zarona u svakom mjesecu",
+        "count": "Broj zarona"
+      },
+      "timeline": {
+        "title": "Vremenska crta zarona",
+        "subtitle": "Trajanje svakog dubokog zarona. Kliknite točku za profil zarona.",
+        "duration": "Trajanje (min)"
+      },
+      "profile": {
+        "title": "Profil zarona",
+        "loading": "Učitavanje…",
+        "close": "Zatvori",
+        "depth": "Dubina (m)",
+        "deep": "Duboki zaron ({m} m)",
+        "start": "Početak zarona ({m} m)",
+        "break": "Prekid konzole",
+        "stats": "Najveća dubina {peak} m · spuštanje ~{down} m/min · izranjanje ~{up} m/min",
+        "breaks": "{count, plural, =0 {bez prekida konzole} one {# prekid konzole} few {# prekida konzole} other {# prekida konzole}}"
+      },
+      "table": {
+        "title": "Popis dubokih zarona",
+        "from": "Od",
+        "to": "Do",
+        "minS": "Min. trajanje (s)",
+        "start": "Početak",
+        "end": "Kraj",
+        "duration": "Trajanje",
+        "depth": "Najveća dubina",
+        "breaks": "Prekidi konzole",
+        "empty": "Nema zarona za odabrane filtere.",
+        "range": "{from}–{to} od {total}",
+        "prev": "Prethodna",
+        "next": "Sljedeća"
+      }
     },
     "pidParametars": {
       "metaTitle": "PID parametri | ROVD analiza",

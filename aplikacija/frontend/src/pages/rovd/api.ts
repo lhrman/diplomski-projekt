@@ -19,6 +19,12 @@ export interface Status {
   progress: ProgressRow[];
   counts: ClassCount[];
   dives: { total: number; deep: number };
+  thresholds?: Thresholds;
+}
+
+export interface Thresholds {
+  dive_start_m: number; // zaron pocinje ispod ove dubine
+  deep_m: number; // duboki zaron: vrh dublji od ovoga
 }
 
 export interface GapClass {
@@ -126,6 +132,61 @@ export async function getData(
   return body as DataResponse;
 }
 
+// ---------------- duboki zaroni ----------------
+export interface DiveRow {
+  start_utc: string;
+  end_utc: string; // pocetak zadnje minute zarona
+  trajanje_min: number;
+  vrh_m: number;
+  prekidi?: number; // broj prekida konzole tijekom zarona
+}
+
+export interface DiveSummary {
+  count: number;
+  total_min: number;
+  avg_min: number | null;
+  longest: DiveRow | null;
+  deepest: DiveRow | null;
+  monthly: { month: string; count: number; total_min: number }[];
+  thresholds: Thresholds;
+}
+
+export interface DiveQuery {
+  od?: string;
+  do?: string;
+  min_s?: number;
+  sort?: "start_utc" | "end_utc" | "trajanje_min" | "vrh_m";
+  order?: "asc" | "desc";
+  limit?: number;
+  offset?: number;
+}
+
+export interface DiveProfile {
+  from: string;
+  to: string;
+  every_s: number;
+  points: { t: string; d: number }[];
+  breaks: { start_utc: string; end_utc: string; gap_ms: number }[];
+}
+
+export const getDiveSummary = () => getJson<DiveSummary>("/api/dives/summary");
+
+export const getDives = (q: DiveQuery) =>
+  getJson<{ total: number; rows: DiveRow[] }>(`/api/dives?${query({ ...q })}`);
+
+export async function getDiveProfile(
+  start: string,
+  end: string,
+): Promise<DiveProfile> {
+  const res = await fetch(`/api/dives/profile?${query({ start, end })}`);
+  const body = await res.json();
+  if (!res.ok) throw new Error(body.error ?? `${res.status} ${res.statusText}`);
+  return body as DiveProfile;
+}
+
+/** Stvarno trajanje zarona u ms (end_utc je pocetak zadnje minute). */
+export const diveMs = (d: DiveRow) => d.trajanje_min * 60_000;
+
 export const getStatus = () => getJson<Status>("/api/status");
 export const getClasses = () => getJson<GapClass[]>("/api/classes");
 export const startAnalysis = () =>
@@ -168,3 +229,7 @@ export function formatDuration(ms: number): string {
   }
   return parts.length ? parts.join(" ") : "0 s";
 }
+
+/** 2516.32 -> "2516 m" */
+export const formatDepth = (m: number) =>
+  `${m.toLocaleString("hr-HR", { maximumFractionDigits: 0 })} m`;

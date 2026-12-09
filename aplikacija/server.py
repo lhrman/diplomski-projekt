@@ -11,6 +11,9 @@ Endpointi:
   GET  /api/summary         kartice, broj po klasama, raspodjela po trajanju, broj po mjesecima
   GET  /api/data            broj zapisa u sekundi oko jedne rupe (iz InfluxDB-a);
                             /api/detail je isti endpoint pod starim imenom
+  GET  /api/dives/summary   kartice i mjesecni graf dubokih zarona
+  GET  /api/dives           tablica dubokih zarona s filterima, sortiranjem i paginacijom
+  GET  /api/dives/profile   dubina kroz vrijeme za jedan zaron (iz InfluxDB-a, prorijedeno)
 
 Zajednicki filteri za /api/gaps*: signal, klasa (vise odvojeno zarezom; "none" = nerazvrstane),
 od, do (ISO vrijeme, UTC; filtrira po pocetku rupe), min_ms, max_ms, min_s (sekunde).
@@ -50,7 +53,8 @@ def influx_error(e):
 
 
 def connect():
-    con = sqlite3.connect(DB_FILE)
+    # open_db napravi tablice ako ih nema (npr. nakon brisanja analiza.db)
+    con = pozadina.open_db()
     con.row_factory = sqlite3.Row          # retci kao rjecnici (po imenu stupca)
     return con
 
@@ -155,6 +159,7 @@ def status():
         "progress": progress,                     # dokle je stigla obrada, po signalu
         "counts": counts,                         # broj rupa po klasi (klasa null = nerazvrstano)
         "dives": {"total": n_dives, "deep": n_deep},
+        "thresholds": {"dive_start_m": pozadina.DIVE_START_M, "deep_m": pozadina.DEEP_M},
     })
 
 
@@ -348,6 +353,115 @@ def detail():
         "signal": {"name": signal, "points": per_second_counts(signal, a, b)},
         "reference": {"name": reference, "points": per_second_counts(reference, a, b)},
     })
+
+
+# ---------------- duboki zaroni ----------------
+# Zaroni su u tablici dives (pozadina.py): start_utc i end_utc su minute (pocetak zadnje
+# minute), trajanje_min je broj minuta, vrh_m najveca dubina, duboki = vrh > deep_m.
+DIVE_SORT = {"start_utc", "end_utc", "trajanje_min", "vrh_m"}
+
+# broj prekida konzole unutar zarona (end_utc je pocetak zadnje minute, pa + 1 min)
+DIVE_BREAKS = """(SELECT COUNT(*) FROM gaps g WHERE g.signal = ? AND g.klasa = 'console_break'
+    AND g.start_utc >= d.start_utc
+    AND g.start_utc < strftime('%Y-%m-%dT%H:%M:%S.000000Z', d.end_utc, '+1 minute'))"""
+
+
+def dive_filter():
+    """WHERE za duboke zarone: od, do (po pocetku), min_s (najkrace trajanje u sekundama)."""
+    where, params = ["duboki = 1"], []
+    od, do = arg_time("od"), arg_time("do")
+    if od:
+        where.append("start_utc >= ?")
+        params.append(iso(od))
+    if do:
+        where.append("start_utc < ?")
+        params.append(iso(do))
+    min_s = arg_float("min_s", lo=0)
+    if min_s:
+        where.append("trajanje_min * 60 >= ?")
+        params.append(min_s)
+    return " AND ".join(where), params
+
+
+@app.get("/api/dives/summary")
+def dives_summary():
+    """Kartice (broj, ukupno, najdulji, prosjek, najdublji) i broj po mjesecima."""
+    where, params = dive_filter()
+    con = connect()
+    count, total_min, avg_min = con.execute(
+        f"""SELECT COUNT(*), COALESCE(SUM(trajanje_min), 0), AVG(trajanje_min)
+            FROM dives WHERE {where}""", params).fetchone()
+    cols = "start_utc, end_utc, trajanje_min, vrh_m"
+    longest = con.execute(f"""SELECT {cols} FROM dives WHERE {where}
+                              ORDER BY trajanje_min DESC, start_utc LIMIT 1""", params).fetchone()
+    deepest = con.execute(f"""SELECT {cols} FROM dives WHERE {where}
+                              ORDER BY vrh_m DESC, start_utc LIMIT 1""", params).fetchone()
+    monthly = [dict(r) for r in con.execute(
+        f"""SELECT substr(start_utc, 1, 7) AS month, COUNT(*) AS count,
+                   SUM(trajanje_min) AS total_min
+            FROM dives WHERE {where} GROUP BY month ORDER BY month""", params)]
+    con.close()
+    return jsonify({
+        "count": count,
+        "total_min": total_min,
+        "avg_min": round(avg_min, 1) if avg_min is not None else None,
+        "longest": dict(longest) if longest else None,
+        "deepest": dict(deepest) if deepest else None,
+        "monthly": monthly,
+        "thresholds": {"dive_start_m": pozadina.DIVE_START_M, "deep_m": pozadina.DEEP_M},
+    })
+
+
+@app.get("/api/dives")
+def dives():
+    """Duboki zaroni iz analiza.db: filteri + sortiranje + paginacija.
+    prekidi = broj prekida konzole (console_break) koji su poceli tijekom zarona."""
+    where, params = dive_filter()
+    sort = request.args.get("sort", "start_utc")
+    if sort not in DIVE_SORT:
+        raise BadRequest(f"'sort' mora biti jedno od: {', '.join(sorted(DIVE_SORT))}")
+    order = "DESC" if request.args.get("order", "asc").lower() == "desc" else "ASC"
+    limit = arg_int("limit", 100, 1, 1000)
+    offset = arg_int("offset", 0, 0)
+    con = connect()
+    total = con.execute(f"SELECT COUNT(*) FROM dives WHERE {where}", params).fetchone()[0]
+    rows = con.execute(f"""SELECT d.start_utc, d.end_utc, d.trajanje_min, d.vrh_m,
+                                  {DIVE_BREAKS} AS prekidi
+                           FROM dives d WHERE {where}
+                           ORDER BY {sort} {order}, start_utc LIMIT ? OFFSET ?""",
+                       [pozadina.SIGNAL] + params + [limit, offset]).fetchall()
+    con.close()
+    return jsonify({"total": total, "limit": limit, "offset": offset,
+                    "rows": [dict(r) for r in rows]})
+
+
+@app.get("/api/dives/profile")
+def dive_profile():
+    """Dubina kroz vrijeme za zaron [start, end] +- padding, najvise ~max_points tocaka
+    (aggregateWindow s max, kao u detekciji). Uz to prekidi konzole u tom prozoru."""
+    start, end = arg_time("start"), arg_time("end")
+    if not start or not end or end < start:
+        raise BadRequest("potrebni su 'start' i 'end' (ISO, end >= start)")
+    ui = CFG["sucelje"]
+    pad = timedelta(seconds=ui["dive_profile_padding_s"])
+    a, b = start - pad, end + timedelta(minutes=1) + pad
+    span = (b - a).total_seconds()
+    every = max(1, -(-int(span) // ui["dive_profile_points"]))     # sekunde, zaokruzeno gore
+    rows = pozadina.query(f'''from(bucket: {flux_str(pozadina.BUCKET)})
+  |> range(start: {iso(a)}, stop: {iso(b)})
+  |> filter(fn: (r) => r._measurement == {flux_str(pozadina.DEPTH)} and r._field == "Value")
+  |> group()
+  |> aggregateWindow(every: {every}s, fn: max, createEmpty: false)
+  |> keep(columns: ["_time", "_value"])''')
+    points = [{"t": r["_time"], "d": round(float(r["_value"]), 2)} for r in rows]
+    con = connect()
+    breaks = [dict(r) for r in con.execute(
+        """SELECT start_utc, end_utc, gap_ms FROM gaps
+           WHERE signal = ? AND klasa = 'console_break' AND end_utc > ? AND start_utc < ?
+           ORDER BY start_utc""", (pozadina.SIGNAL, iso(a), iso(b)))]
+    con.close()
+    return jsonify({"from": iso(a), "to": iso(b), "every_s": every,
+                    "points": points, "breaks": breaks})
 
 
 if __name__ == "__main__":

@@ -69,4 +69,6 @@ timezone = "Europe/Zagreb"
 detail_padding_s = 60             # detaljni graf: sekundi prije/poslije rupe
 detail_max_window_s = 7200        # najveci prozor za detaljni upit u Influx
 duration_bins_s = [1, 2, 10]      # raspodjela po trajanju: < 1 s, 1-2 s, 2-10 s, > 10 s
+dive_profile_padding_s = 300      # graf zarona: sekundi prije/poslije zarona
+dive_profile_points = 2000        # graf zarona: najvise tocaka (prorjedivanje u Influxu)
 

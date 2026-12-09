@@ -64,9 +64,11 @@ export default function ConsoleBreaksPage() {
       </div>
 
       {unavailable ? (
-        <div className="flex items-center gap-3 rounded-2xl border border-gray-200 bg-white p-6 text-gray-600 dark:border-gray-800 dark:bg-white/3 dark:text-gray-300">
-          <TimeIcon className="size-6 shrink-0" />
-          {t("unavailable")}
+        <div className="flex flex-col gap-6">
+          <div className="flex items-center gap-3 rounded-2xl border border-gray-200 bg-white p-6 text-gray-600 dark:border-gray-800 dark:bg-white/3 dark:text-gray-300">
+            <TimeIcon className="size-6 shrink-0" />
+            {t("unavailable")}
+          </div>
         </div>
       ) : (
         summary && (

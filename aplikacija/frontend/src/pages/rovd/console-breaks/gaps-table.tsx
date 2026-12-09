@@ -1,5 +1,4 @@
 import { useTranslations } from "@/i18n";
-import { ChevronDownIcon, ChevronUpIcon } from "@/icons";
 import { cn } from "@/utils";
 import { useEffect, useState } from "react";
 import {
@@ -11,66 +10,18 @@ import {
   type GapsResponse,
 } from "../api";
 import Card from "../components/card";
+import {
+  Field,
+  inputClass,
+  Pager,
+  SortHeader,
+  type Order,
+} from "../components/table-parts";
+import { dayToIso, parseMin } from "../table-utils";
 import type { ClassHelpers } from "../use-classes";
 
 const PAGE_SIZE = 20;
 type SortKey = NonNullable<GapQuery["sort"]>;
-
-/** "2026-07-01" (lokalni datum) -> ISO; "do" ukljucuje cijeli dan. */
-function dayToIso(day: string, endOfDay: boolean): string | undefined {
-  if (!day) return undefined;
-  const d = new Date(`${day}T00:00:00`);
-  if (endOfDay) d.setDate(d.getDate() + 1);
-  return d.toISOString();
-}
-
-const inputClass =
-  "h-10 rounded-lg border border-gray-300 bg-transparent px-3 text-sm text-gray-800 focus:border-brand-300 focus:ring-3 focus:ring-brand-500/10 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white/90";
-
-function Field({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <label className="flex flex-col gap-1.5 text-sm text-gray-600 dark:text-gray-400">
-      {label}
-      {children}
-    </label>
-  );
-}
-
-function SortHeader({
-  label,
-  active,
-  order,
-  onClick,
-}: {
-  label: string;
-  active: boolean;
-  order: "asc" | "desc";
-  onClick: () => void;
-}) {
-  return (
-    <th className="px-4 py-3 text-left font-medium">
-      <button
-        type="button"
-        onClick={onClick}
-        className="inline-flex items-center gap-1 hover:text-gray-800 dark:hover:text-white/90"
-      >
-        {label}
-        {active &&
-          (order === "asc" ? (
-            <ChevronUpIcon className="size-4" />
-          ) : (
-            <ChevronDownIcon className="size-4" />
-          ))}
-      </button>
-    </th>
-  );
-}
 
 export default function GapsTable({
   defaultKlasa,
@@ -87,17 +38,16 @@ export default function GapsTable({
   const [minS, setMinS] = useState("0");
   const [klasa, setKlasa] = useState(defaultKlasa);
   const [sort, setSort] = useState<SortKey>("start_utc");
-  const [order, setOrder] = useState<"asc" | "desc">("desc");
+  const [order, setOrder] = useState<Order>("desc");
   const [page, setPage] = useState(0);
   const [data, setData] = useState<GapsResponse | null>(null);
 
   useEffect(() => {
-    const min = Number(minS.replace(",", "."));
     getGaps({
       klasa,
       od: dayToIso(od, false),
       do: dayToIso(doDay, true),
-      min_s: Number.isFinite(min) && min > 0 ? min : undefined,
+      min_s: parseMin(minS),
       sort,
       order,
       limit: PAGE_SIZE,
@@ -125,7 +75,6 @@ export default function GapsTable({
   };
 
   const total = data?.total ?? 0;
-  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
   return (
     <Card title={t("title")}>
@@ -247,32 +196,19 @@ export default function GapsTable({
         </table>
       </div>
 
-      <div className="mt-4 flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
-        <span>
-          {total > 0 &&
-            t("range", {
-              from: page * PAGE_SIZE + 1,
-              to: Math.min(total, (page + 1) * PAGE_SIZE),
-              total,
-            })}
-        </span>
-        <div className="flex gap-2">
-          {[
-            { label: t("prev"), to: page - 1, disabled: page === 0 },
-            { label: t("next"), to: page + 1, disabled: page + 1 >= pages },
-          ].map((b) => (
-            <button
-              key={b.label}
-              type="button"
-              disabled={b.disabled}
-              onClick={() => setPage(b.to)}
-              className="rounded-lg border border-gray-300 px-3 py-1.5 text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-white/3"
-            >
-              {b.label}
-            </button>
-          ))}
-        </div>
-      </div>
+      <Pager
+        page={page}
+        pageSize={PAGE_SIZE}
+        total={total}
+        onPage={setPage}
+        rangeLabel={t("range", {
+          from: page * PAGE_SIZE + 1,
+          to: Math.min(total, (page + 1) * PAGE_SIZE),
+          total,
+        })}
+        prevLabel={t("prev")}
+        nextLabel={t("next")}
+      />
     </Card>
   );
 }
